@@ -243,7 +243,7 @@ if (!existsSync(join(ROOT, 'robots.txt'))) {
 
 /* The hero stats are pre-rendered in the HTML (so the hero does not grow on
    boot and shift the page), which means they can go stale — check them here. */
-const heroStats = html.match(/<div class="hero-stats"[^>]*>([\s\S]*?)<\/div>\s*<div class="hero-glow"/);
+const heroStats = html.match(/<div class="hero-stats"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/);
 if (!heroStats) {
   fail('index.html: hero stats block not found');
 } else {
