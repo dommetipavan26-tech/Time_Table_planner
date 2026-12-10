@@ -38,10 +38,23 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 // Accent colours for course cards. Deliberately no red, rose or pink: on a
 // planner a red card reads as an error flag, not as a subject colour.
 const PALETTE = [
-  '#4f46e5', '#0ea5e9', '#0d9488', '#f59e0b', '#2563eb', '#8b5cf6',
-  '#7c3aed', '#14b8a6', '#6366f1', '#f97316', '#22c55e', '#06b6d4',
-  '#a855f7', '#84cc16', '#0f766e', '#3b82f6',
+  '#1d4ed8', '#0369a1', '#0f766e', '#b45309', '#4338ca', '#6d28d9',
+  '#15803d', '#0e7490', '#9a3412', '#1e40af', '#3f6212', '#7e22ce',
+  '#115e59', '#0284c7', '#92400e', '#3730a3',
 ];
+const DAY_LABELS = { TUE: 'Tue', WED: 'Wed', THU: 'Thu', FRI: 'Fri', SAT: 'Sat' };
+const ICONS = {
+  check: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  info: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  x: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  print: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+  fileText: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  download: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  upload: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+  image: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+};
 function colorIndexFor(code) {
   let h = 0;
   for (let i = 0; i < code.length; i++) h = (h * 31 + code.charCodeAt(i)) >>> 0;
@@ -68,15 +81,29 @@ function selectedOfType(courseCode, type) {
   return null;
 }
 
+/** First non-clashing section for a missing component ('theory' | 'lab'). */
+function findFirstValidSection(course, type) {
+  const candidates = course.sections.filter(s => s.type === type);
+  for (const sec of candidates) {
+    const probe = {
+      ...selected,
+      __probe: { courseCode: course.code, sectionCode: sec.code, type: sec.type },
+    };
+    const clashes = PlannerCore.findConflicts(probe, s => sessionsFor(s.sectionCode, s.type));
+    if (!clashes.__probe || clashes.__probe.length === 0) return sec;
+  }
+  return null;
+}
+
 /** Next component a course still needs — one theory slot, one lab slot. */
 function nextMissingSection(course) {
   if (!selectedOfType(course.code, 'theory')) {
     const theory = course.sections.find(s => s.type === 'theory');
-    if (theory) return { section: theory, label: 'theory' };
+    if (theory) return { label: 'theory', section: findFirstValidSection(course, 'theory') };
   }
   if (!selectedOfType(course.code, 'lab')) {
     const lab = course.sections.find(s => s.type === 'lab');
-    if (lab) return { section: lab, label: 'lab' };
+    if (lab) return { label: 'lab', section: findFirstValidSection(course, 'lab') };
   }
   return null;
 }
@@ -224,7 +251,8 @@ function findConflicts() {
 function toast(msg, kind = 'success', action = null) {
   const el = document.createElement('div');
   el.className = `toast toast-${kind}`;
-  el.innerHTML = `<span class="toast-icon">${kind === 'error' ? '⚠' : '✓'}</span><span class="toast-msg">${esc(msg)}</span>`;
+  const icon = kind === 'error' ? ICONS.warn : kind === 'info' ? ICONS.info : ICONS.check;
+  el.innerHTML = `<span class="toast-icon">${icon}</span><span class="toast-msg">${esc(msg)}</span>`;
   if (action) {
     const b = document.createElement('button');
     b.className = 'toast-action';
@@ -303,6 +331,7 @@ function confirmDialog({ title, body, ok = 'Yes, clear all' }) {
 function refreshAll() {
   saveState();
   renderHeader();
+  renderMiniWeek();
   renderSelections();
   renderCourses();
   // The timetable is a 200+ cell table in a hidden section — only pay for it
@@ -354,8 +383,8 @@ function removeOne(key) {
 function renderHeader() {
   const t = totals();
   const picked = Object.keys(selected).length;
-  $('#credit-pill').innerHTML = t.credits > 0
-    ? `<span class="pill-dot"></span>${t.credits} credits · ${picked} section${picked === 1 ? '' : 's'}`
+  $('#credit-pill').textContent = t.credits > 0
+    ? `${t.credits} cr · ${picked} section${picked === 1 ? '' : 's'}`
     : '';
   $('#credit-pill').classList.toggle('show', t.credits > 0);
   $('#hdr-clear').classList.toggle('show', picked > 0);
@@ -365,6 +394,71 @@ function renderHeader() {
     if (active) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   });
+}
+
+function slotHourBucket(timeStr) {
+  const parsed = PlannerCore.parseTime(timeStr);
+  if (!parsed) return -1;
+  // Use midpoint hour so 09:50–10:40 labs land in the 10:00 column instead of colliding with 09:00 theory.
+  const midHour = Math.floor(((parsed.start + parsed.end) / 2) / 60);
+  if (midHour >= 8 && midHour <= 12) return midHour - 8;       // 0..4 morning
+  if (midHour === 13) return 4;                                 // 12:40–13:30 lab
+  if (midHour >= 14 && midHour <= 18) return 5 + (midHour - 14); // 5..9 afternoon
+  if (midHour >= 19) return 9;                                  // 18:50–19:30 lab
+  return -1;
+}
+
+function renderMiniWeek() {
+  const grid = $('#mini-week-grid');
+  const sub = $('#mini-week-sub');
+  if (!grid || !sub) return;
+
+  const t = totals();
+  const nCourses = new Set(Object.values(selected).map(s => s.courseCode)).size;
+  sub.textContent = nCourses > 0
+    ? `${nCourses} ${nCourses === 1 ? 'course' : 'courses'} · ${t.credits} cr · ${t.sessions} sessions/wk`
+    : 'Tue–Sat · 08:00–19:10 · Empty plan';
+
+  const cellMap = {};
+  for (const s of Object.values(selected)) {
+    for (const sess of sessionsFor(s.sectionCode, s.type)) {
+      const bucket = slotHourBucket(sess.time);
+      if (bucket < 0) continue;
+      const key = `${sess.day}|${bucket}`;
+      (cellMap[key] ||= []).push({ ...s, slot: sess.slot, time: sess.time });
+    }
+  }
+
+  const axis = `
+    <div class="mini-axis" aria-hidden="true">
+      <span></span>
+      <span>08</span><span>09</span><span>10</span><span>11</span><span>12</span>
+      <span></span>
+      <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+    </div>`;
+
+  const renderSlotCell = (day, bucket) => {
+    const hits = cellMap[`${day}|${bucket}`];
+    if (!hits || !hits.length) return '<div class="mini-slot" aria-hidden="true"></div>';
+    const primary = hits[0];
+    const label = hits.map(h => h.slot).join('/');
+    const tip = hits.map(h => `${h.courseCode} · ${h.slot} · ${h.time} · ${h.venue}`).join(' | ');
+    return `<div class="mini-slot is-filled ${colorClass(primary.courseCode)}" title="${esc(tip)}">${esc(label)}</div>`;
+  };
+
+  const rows = DAYS.map(day => {
+    const am = [0, 1, 2, 3, 4].map(b => renderSlotCell(day, b)).join('');
+    const pm = [5, 6, 7, 8, 9].map(b => renderSlotCell(day, b)).join('');
+    return `
+      <div class="mini-day-row">
+        <span class="mini-day-label">${esc(DAY_LABELS[day] || day)}</span>
+        ${am}
+        <span class="mini-lunch-gap" aria-hidden="true"></span>
+        ${pm}
+      </div>`;
+  }).join('');
+
+  grid.innerHTML = axis + rows;
 }
 
 /* ------------------------------------------------------------------ */
@@ -399,10 +493,41 @@ function renderCourses() {
     return true;
   }).sort((a, b) => COURSE_DISPLAY_ORDER.indexOf(a.code) - COURSE_DISPLAY_ORDER.indexOf(b.code));
 
+  const meta = $('#catalogue-meta');
+  const isFiltered = !!(q || filters.branch !== 'all' || filters.cat !== 'all' || filters.type !== 'all');
+  if (meta) {
+    meta.innerHTML = `
+      <span>Showing <b>${list.length}</b> of ${COURSES.length} courses</span>
+      ${isFiltered ? `<button class="btn-reset-filters" id="reset-filters" type="button">Reset filters</button>` : ''}`;
+    const resetBtn = $('#reset-filters');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        filters = { q: '', branch: 'all', cat: 'all', type: 'all' };
+        $('#search-input').value = '';
+        $$('.branch-chip').forEach(c => {
+          const on = c.dataset.branch === 'all';
+          c.classList.toggle('active', on);
+          c.setAttribute('aria-pressed', String(on));
+        });
+        $$('.cat-chip').forEach(c => {
+          const on = c.dataset.cat === 'all';
+          c.classList.toggle('active', on);
+          c.setAttribute('aria-pressed', String(on));
+        });
+        $$('.type-chip').forEach(c => {
+          const on = c.dataset.type === 'all';
+          c.classList.toggle('active', on);
+          c.setAttribute('aria-pressed', String(on));
+        });
+        renderCourses();
+      });
+    }
+  }
+
   const grid = $('#course-grid');
   grid.innerHTML = list.length
     ? list.map(cardHTML).join('')
-    : `<div class="empty-card">No courses match your filters. Try clearing the search.</div>`;
+    : `<div class="empty-card">No courses match the active filters</div>`;
 
   $$('#course-grid [data-toggle]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -415,7 +540,14 @@ function renderCourses() {
     btn.addEventListener('click', () => {
       const course = COURSES.find(c => c.code === btn.dataset.register);
       const missing = nextMissingSection(course);
-      if (missing) toggleSection(course, missing.section);
+      if (!missing) return;
+      if (missing.section) {
+        toggleSection(course, missing.section);
+      } else {
+        expandedCourses.add(course.code);
+        renderCourses();
+        toast(`No clash-free ${missing.label} slots remain for ${course.code} — review all options below`, 'info');
+      }
     });
   });
   $$('#course-grid [data-expand]').forEach(btn => {
@@ -438,10 +570,14 @@ function renderCourses() {
 
 function cardHTML(course) {
   const expanded = expandedCourses.has(course.code);
+  const previewSections = course.sections.slice(0, SECTION_PREVIEW_LIMIT);
+  const extraSelected = expanded
+    ? []
+    : course.sections.slice(SECTION_PREVIEW_LIMIT).filter(sec => !!selected[sectionKey(course, sec)]);
   const visibleSections = expanded
     ? course.sections
-    : course.sections.slice(0, SECTION_PREVIEW_LIMIT);
-  const hiddenCount = course.sections.length - visibleSections.length;
+    : [...previewSections, ...extraSelected];
+  const hiddenCount = course.sections.length - previewSections.length - extraSelected.length;
   const theoryPick = selectedOfType(course.code, 'theory');
   const labPick = selectedOfType(course.code, 'lab');
   const sections = visibleSections.map(sec => {
@@ -451,19 +587,19 @@ function cardHTML(course) {
     const current = sec.type === 'lab' ? labPick : theoryPick;
     const willSwap = !isOn && !!current;
     const sess = sessionsFor(sec.code, sec.type);
-    const days = [...new Set(sess.map(s => s.day))].join(' · ');
+    const days = [...new Set(sess.map(s => DAY_LABELS[s.day] || s.day))].join(' · ');
     return `
       <div class="section-row ${isOn ? 'selected' : ''} ${colorClass(course.code)}">
         <span class="slot-code">${esc(sec.code)}</span>
-        <span class="slot-type ${sec.type}">${sec.type === 'lab' ? 'LAB' : 'T'}</span>
+        <span class="slot-type ${sec.type}">${sec.type === 'lab' ? 'Lab' : 'T'}</span>
         <span class="venue">${esc(sec.venue)}</span>
-        ${sec.faculty ? `<span class="prof">${esc(sec.faculty)}</span>` : ''}
+        ${sec.faculty ? `<span class="prof">${esc(sec.faculty)}</span>` : '<span class="prof"></span>'}
         <span class="slot-days">${esc(days)}</span>
         <button class="btn-select ${isOn ? 'on' : ''}${willSwap ? ' swap' : ''}" data-toggle
           data-code="${esc(course.code)}" data-slot="${esc(sec.code)}" data-venue="${esc(sec.venue)}"
           aria-pressed="${isOn}"
           ${willSwap ? `title="Replaces your current ${sec.type} slot ${esc(current.sel.sectionCode)}"` : ''}>
-          ${isOn ? '✓ Selected' : willSwap ? 'Swap' : 'Select'}<span class="sr-only"> — ${esc(isOn
+          ${isOn ? `${ICONS.check}<span>Selected</span>` : willSwap ? 'Swap' : 'Select'}<span class="sr-only"> — ${esc(isOn
             ? `remove ${course.code} ${sec.type} slot ${sec.code} at ${sec.venue}`
             : willSwap
               ? `swap ${course.code} ${sec.type} slot to ${sec.code} at ${sec.venue}, replacing ${current.sel.sectionCode}`
@@ -478,31 +614,35 @@ function cardHTML(course) {
       <header class="card-head">
         <div>
           <div class="code-row">
+            <span class="course-dot" aria-hidden="true"></span>
             <span class="code-chip">${esc(course.code)}</span>
             <span class="cat-badge cat-${esc(course.category)}">${esc(course.category)}</span>
+            ${branchBadges(course)}
           </div>
           <h3>${esc(course.name)}</h3>
         </div>
         <div class="credit-block">
+          <b>${course.credits} cr</b>
           <span class="ltp">${course.labCredits
-            ? `Theory ${course.theoryCredits} cr + Lab ${course.labCredits} cr`
+            ? `${course.theoryCredits} T + ${course.labCredits} Lab`
             : course.projectCredits
-              ? `Theory ${course.theoryCredits} cr + Project ${course.projectCredits} cr`
-              : `Theory ${course.theoryCredits} cr`}</span>
-          <b>${course.credits} CR</b>
+              ? `${course.theoryCredits} T + ${course.projectCredits} Proj`
+              : `${course.theoryCredits} T`}</span>
         </div>
       </header>
       <div class="meta-row">
-        ${branchBadges(course)}
-        <span class="type-badge">${esc(course.type)}</span>
+        <span>${esc(course.type)}</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
         <span class="pick-rule">${course.labCredits ? '1 theory + 1 lab' : '1 theory slot'}</span>
       </div>
       <div class="sections ${expanded ? 'expanded' : ''}">${sections}</div>
-      ${course.sections.length > SECTION_PREVIEW_LIMIT ? `
-        <button class="btn-more" data-expand="${esc(course.code)}" aria-expanded="${expanded}">
-          ${expanded ? 'Show fewer sections' : `Show ${hiddenCount} more section${hiddenCount === 1 ? '' : 's'}`}
-        </button>` : ''}
-      ${missing ? `<button class="btn-register" data-register="${esc(course.code)}">+ Add ${missing.label} section</button>` : ''}
+      <div class="card-foot">
+        ${course.sections.length > SECTION_PREVIEW_LIMIT ? `
+          <button class="btn-more" data-expand="${esc(course.code)}" aria-expanded="${expanded}">
+            ${expanded ? 'Show fewer sections' : `Show ${hiddenCount} more section${hiddenCount === 1 ? '' : 's'}`}
+          </button>` : ''}
+        ${missing ? `<button class="btn-register" data-register="${esc(course.code)}">${missing.section ? `${ICONS.plus}<span>Add ${missing.label} section</span>` : `<span>Review ${missing.label} options</span>`}</button>` : ''}
+      </div>
     </article>`;
 }
 
@@ -548,6 +688,7 @@ function toggleSection(course, section, btn) {
   }
   saveState();
   renderHeader();
+  renderMiniWeek();
   renderSelections();
   renderCourses();
   if (view === 'timetable') renderTimetable();
@@ -583,11 +724,12 @@ function renderTimetable() {
   const t = totals();
   const conflicts = findConflicts();
   const nCourses = new Set(Object.values(selected).map(s => s.courseCode)).size;
+  const nSections = Object.keys(selected).length;
 
   $('#tt-stats').innerHTML = `
-    <div class="tt-stat"><b>${nCourses}</b><span>courses</span></div>
-    <div class="tt-stat"><b>${Object.keys(selected).length}</b><span>sections</span></div>
-    <div class="tt-stat"><b>${t.credits}</b><span>credits</span></div>
+    <div class="tt-stat"><b>${nCourses}</b><span>${nCourses === 1 ? 'course' : 'courses'}</span></div>
+    <div class="tt-stat"><b>${nSections}</b><span>${nSections === 1 ? 'section' : 'sections'}</span></div>
+    <div class="tt-stat"><b>${t.credits}</b><span>${t.credits === 1 ? 'credit' : 'credits'}</span></div>
     <div class="tt-stat"><b>${t.sessions}</b><span>sessions/wk</span></div>
     <div class="tt-stat"><b>${t.hours}</b><span>hrs/week</span></div>`;
 
@@ -619,27 +761,27 @@ function renderTimetable() {
 
   const bodyRows = DAYS.map(day => `
     <tr>
-      <th class="matrix-day" rowspan="2">${esc(day)}</th>
-      <th class="matrix-kind theory-kind">THEORY</th>
+      <th class="matrix-day" rowspan="2">${esc(DAY_LABELS[day] || day)}</th>
+      <th class="matrix-kind theory-kind">Theory</th>
       ${MATRIX_THEORY[day].map(slot => scheduleCell(day, 'theory', slot)).join('')}
     </tr>
     <tr>
-      <th class="matrix-kind lab-kind">LAB</th>
+      <th class="matrix-kind lab-kind">Lab</th>
       ${MATRIX_LAB[day].map(slot => scheduleCell(day, 'lab', slot)).join('')}
     </tr>`).join('');
 
   $('#tt-grid').innerHTML = `
-    ${Object.keys(selected).length === 0 ? `<div class="matrix-empty-note">
-      <span class="matrix-empty-icon">＋</span>
-      <span><b>No sections selected yet.</b> The complete official slot matrix remains visible below; choose sections from Courses to highlight your classes.</span>
+    ${nSections === 0 ? `<div class="matrix-empty-note">
+      <span class="matrix-empty-icon">${ICONS.info}</span>
+      <span><b>No sections selected yet</b> — choose sections in Courses to highlight them on the official slot matrix</span>
     </div>` : ''}
     <div class="matrix-scroll-note" aria-hidden="true">Scroll horizontally to view the full day →</div>
     <div class="schedule-wrap" id="schedule-capture">
       <table class="schedule-table" aria-label="Winter 2026–27 weekly timetable">
         <thead>
-          <tr><th class="matrix-band theory-band" rowspan="2">THEORY</th><th class="matrix-label">Start</th>${headerCells(MATRIX_HEADER.theoryStart)}</tr>
+          <tr><th class="matrix-band theory-band" rowspan="2">Theory</th><th class="matrix-label">Start</th>${headerCells(MATRIX_HEADER.theoryStart)}</tr>
           <tr><th class="matrix-label">End</th>${headerCells(MATRIX_HEADER.theoryEnd)}</tr>
-          <tr><th class="matrix-band lab-band" rowspan="2">LAB</th><th class="matrix-label">Start</th>${headerCells(MATRIX_HEADER.labStart)}</tr>
+          <tr><th class="matrix-band lab-band" rowspan="2">Lab</th><th class="matrix-label">Start</th>${headerCells(MATRIX_HEADER.labStart)}</tr>
           <tr><th class="matrix-label">End</th>${headerCells(MATRIX_HEADER.labEnd)}</tr>
         </thead>
         <tbody>${bodyRows}</tbody>
@@ -651,18 +793,19 @@ function renderTimetable() {
     ? `<span class="legend-title">Selected:</span>` + legend.map(s => `
         <div class="legend-item ${colorClass(s.courseCode)}">
           <span class="legend-swatch"></span>
-          <span>${esc(s.courseCode)}</span>
+          <span class="legend-kind ${s.type}">${s.type === 'lab' ? 'Lab' : 'T'}</span>
+          <span class="legend-code">${esc(s.courseCode)}</span>
           <span class="legend-sec">${esc(s.sectionCode)}</span>
         </div>`).join('')
     : '';
 
   $('#tt-toolbar').innerHTML = `
-    <button class="btn-ghost" id="tt-save-print" title="Print or save as PDF">Print / PDF</button>
-    <button class="btn-ghost" id="tt-save-text" title="Download as text file">Save text</button>
-    <button class="btn-ghost" id="tt-save-backup" title="Download a restorable JSON backup">Backup JSON</button>
-    <button class="btn-ghost" id="tt-restore-backup" title="Restore a JSON backup from this device">Restore backup</button>
+    <button class="btn-ghost sm" id="tt-save-print" title="Print or save as PDF">${ICONS.print}<span>Print / PDF</span></button>
+    <button class="btn-ghost sm" id="tt-save-text" title="Download as text file">${ICONS.fileText}<span>Save text</span></button>
+    <button class="btn-ghost sm" id="tt-save-backup" title="Download a restorable JSON backup">${ICONS.download}<span>Backup JSON</span></button>
+    <button class="btn-ghost sm" id="tt-restore-backup" title="Restore a JSON backup from this device">${ICONS.upload}<span>Restore backup</span></button>
     <input id="tt-backup-file" type="file" accept="application/json,.json" hidden />
-    <button class="btn-ghost" id="tt-save-img" title="Download as PNG image">Save image</button>`;
+    <button class="btn-ghost sm" id="tt-save-img" title="Download as PNG image">${ICONS.image}<span>Save image</span></button>`;
   $('#tt-save-print').addEventListener('click', () => window.print());
   $('#tt-save-text').addEventListener('click', saveTimetableText);
   $('#tt-save-backup').addEventListener('click', downloadTimetableBackup);
@@ -798,7 +941,7 @@ async function restoreTimetableBackup(file) {
 }
 
 /* Load the locally hosted export library only when the visitor requests a PNG. */
-const HTML2CANVAS_SRC = 'js/vendor/html2canvas.min.js?v=25';
+const HTML2CANVAS_SRC = 'js/vendor/html2canvas.min.js?v=26';
 let html2canvasLoading = null;
 
 function loadHtml2canvas() {
@@ -873,12 +1016,12 @@ function renderSelections(conflicts = findConflicts()) {
   }
   const clashBanner = clashPairs.size > 0
     ? `<div class="clash-banner" id="clash-banner">
-         <div class="clash-banner-icon">⚠</div>
+         <div class="clash-banner-icon">${ICONS.warn}</div>
          <div class="clash-banner-text">
            <b>${clashPairs.size} timetable clash${clashPairs.size > 1 ? 'es' : ''} detected</b>
            ${Array.from(clashPairs.values()).map(({ first, second, clashes: times }) => {
              const c1 = selected[first], c2 = selected[second];
-             const details = times.map(c => `${c.day} ${c.time1} ↔ ${c.time2}`).join(' · ');
+             const details = times.map(c => `${c.day} ${c.time1} / ${c.time2}`).join(' · ');
              return `<div class="clash-detail">${esc(c1.courseCode)} · ${esc(c1.sectionCode)} clashes with ${esc(c2.courseCode)} · ${esc(c2.sectionCode)} — ${esc(details)}</div>`;
            }).join('')}
          </div>
@@ -888,7 +1031,7 @@ function renderSelections(conflicts = findConflicts()) {
   $('#sel-panel').classList.toggle('empty', n === 0);
   $('#sel-sub').textContent = n
     ? `${n} section${n > 1 ? 's' : ''} · ${nTheory} theory · ${nLab} lab · ${t.credits} credits`
-    : 'No sections selected yet — pick some from the Courses tab.';
+    : 'No sections selected yet — pick from Courses';
   $('#sel-clear-all').disabled = n === 0;
   $('#sel-clear-theory').disabled = nTheory === 0;
   $('#sel-clear-labs').disabled = nLab === 0;
@@ -899,14 +1042,14 @@ function renderSelections(conflicts = findConflicts()) {
       <div class="sel-text">
         <div class="sel-line1">
           <b>${esc(s.courseCode)}</b>
-          <span class="slot-type ${s.type}">${s.type === 'lab' ? 'LAB' : 'T'}</span>
+          <span class="slot-type ${s.type}">${s.type === 'lab' ? 'Lab' : 'T'}</span>
           <span class="sel-slot">${esc(s.sectionCode)}</span>
-          ${(conflicts[k] || []).length ? `<span class="sel-warn" title="${esc(conflicts[k].flatMap(pair => pair.clashes.map(c => c.day + ' ' + c.time1 + ' / ' + c.time2)).join('; '))}">⚠ clashes with ${esc(conflicts[k].map(pair => `${selected[pair.with].courseCode} · ${selected[pair.with].sectionCode}`).join(', '))}</span>` : ''}
+          ${(conflicts[k] || []).length ? `<span class="sel-warn" title="${esc(conflicts[k].flatMap(pair => pair.clashes.map(c => c.day + ' ' + c.time1 + ' / ' + c.time2)).join('; '))}">Clashes with ${esc(conflicts[k].map(pair => `${selected[pair.with].courseCode} · ${selected[pair.with].sectionCode}`).join(', '))}</span>` : ''}
         </div>
         <div class="sel-line2">${esc(s.venue)} ${s.faculty ? '· ' + esc(s.faculty) : ''} · ${s.credits} cr</div>
       </div>
       <button class="sel-remove" data-remove="${esc(k)}" title="Remove this section" aria-label="Remove ${esc(s.courseCode)} ${esc(s.sectionCode)}">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        ${ICONS.x}
       </button>
     </div>`).join('') : '');
 
@@ -1002,11 +1145,8 @@ function bindFilters() {
 /* Theme (light / dark)                                                */
 /* ------------------------------------------------------------------ */
 const THEME_KEY = 'winterPlannerTheme';
-const THEME_META = { light: '#4f46e5', dark: '#0b1020' };
+const THEME_META = { light: '#f7f5f0', dark: '#141415' };
 
-function systemTheme() {
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
 function applyTheme(theme) {
   const dark = theme === 'dark';
   document.documentElement.dataset.theme = theme;
@@ -1019,11 +1159,14 @@ function applyTheme(theme) {
   }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', dark ? THEME_META.dark : THEME_META.light);
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+  if (scheme) scheme.setAttribute('content', dark ? 'dark' : 'light');
 }
 function initTheme() {
   let saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch { saved = null; }
-  applyTheme(saved === 'dark' || saved === 'light' ? saved : systemTheme());
+  // Default to light theme on first open; only restore dark if the user opted in.
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
 
   const btn = $('#theme-toggle');
   if (btn) {
@@ -1033,17 +1176,6 @@ function initTheme() {
       try { localStorage.setItem(THEME_KEY, next); } catch { /* private mode */ }
       toast(next === 'dark' ? 'Dark mode on' : 'Light mode on', 'info');
     });
-  }
-  // follow the OS while the visitor has not picked a side yet
-  if (window.matchMedia) {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => {
-      let picked = null;
-      try { picked = localStorage.getItem(THEME_KEY); } catch { picked = null; }
-      if (picked !== 'dark' && picked !== 'light') applyTheme(mq.matches ? 'dark' : 'light');
-    };
-    if (mq.addEventListener) mq.addEventListener('change', onChange);
-    else if (mq.addListener) mq.addListener(onChange);
   }
 }
 
@@ -1057,10 +1189,13 @@ function boot() {
   normaliseSavedSelections();
   saveState();
   renderHeader();
+  renderMiniWeek();
   renderSelections();
   renderCourses();
   if (view === 'timetable') renderTimetable();
   $$('.nav-tab').forEach(tab => tab.addEventListener('click', () => switchView(tab.dataset.view)));
+  if ($('#hero-open-tt')) $('#hero-open-tt').addEventListener('click', () => switchView('timetable'));
+  if ($('#mini-week-open')) $('#mini-week-open').addEventListener('click', () => switchView('timetable'));
   window.addEventListener('hashchange', () => switchView(location.hash.replace('#', ''), { updateHash: false }));
   // Footer "Jump to" links: switch instantly, keep the href so the link works
   // without JS and is crawlable.
@@ -1082,7 +1217,7 @@ function boot() {
   const yearEl = $('#footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Glass header: deepen the frosted panel as soon as the page scrolls.
+  // Add subtle bottom shadow once scrolled past the top.
   const header = document.querySelector('.site-header');
   if (header) {
     const syncHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
