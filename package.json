@@ -12,9 +12,9 @@
   "devDependencies": {
     "html2canvas": "1.4.1",
     "http-server": "14.1.1",
-    "lighthouse": "13.6.0",
+    "lighthouse": "13.7.0",
     "pdfjs-dist": "6.5.438",
-    "playwright": "1.65.1",
-    "puppeteer": "25.19.0"
+    "playwright": "1.65.2",
+    "puppeteer": "26.0.0"
   }
 }
