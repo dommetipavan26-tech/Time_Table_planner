@@ -1,13 +1,16 @@
 /**
- * Winter 2026–27 Course Planner — application logic
+ * FFCS Planner — Fall Semester Course & Timetable Planner (2nd & 3rd Year)
  */
 'use strict';
 
 /* ------------------------------------------------------------------ */
 /* State                                                               */
 /* ------------------------------------------------------------------ */
-const STORAGE_KEY = 'winter26-planner-v4';
-const LEGACY_STORAGE_KEY = 'winter26-planner-v2';
+const YEAR_META = {
+  '2': { label: '2nd Year', storageKey: 'ffcs-fall-y2-v1', legacyKeys: ['winter26-planner-v4', 'winter26-planner-v2'] },
+  '3': { label: '3rd Year', storageKey: 'ffcs-fall-y3-v1', legacyKeys: [] },
+};
+let currentYear = new URLSearchParams(location.search).get('year') === '3' ? '3' : '2';
 let storageAvailable = true;
 let storageWarningShown = false;
 let booted = false;
@@ -16,6 +19,10 @@ let view = 'courses';         // courses | timetable
 let filters = { q: '', branch: 'all', cat: 'all', type: 'all' };
 const expandedCourses = new Set();
 const SECTION_PREVIEW_LIMIT = 4;
+
+function activeCourses() {
+  return (typeof COURSES_BY_YEAR !== 'undefined' && COURSES_BY_YEAR[currentYear]) || COURSES;
+}
 
 // Keep short cards together and place MGT1040 / STS2011 after the
 // embedded theory+lab courses instead of leaving large blank grid tracks.
@@ -109,10 +116,15 @@ function nextMissingSection(course) {
 }
 
 function loadState() {
+  const meta = YEAR_META[currentYear] || YEAR_META['2'];
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY))
-      || JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY))
-      || {};
+    const primary = localStorage.getItem(meta.storageKey);
+    if (primary) return JSON.parse(primary);
+    for (const key of meta.legacyKeys) {
+      const legacy = localStorage.getItem(key);
+      if (legacy) return JSON.parse(legacy);
+    }
+    return {};
   } catch (e) {
     storageAvailable = false;
     return {};
@@ -120,8 +132,9 @@ function loadState() {
 }
 function saveState() {
   if (!storageAvailable) return false;
+  const meta = YEAR_META[currentYear] || YEAR_META['2'];
   try {
-    if (!PlannerCore.safeWrite(localStorage, STORAGE_KEY, selected)) throw new Error('storage write failed');
+    if (!PlannerCore.safeWrite(localStorage, meta.storageKey, selected)) throw new Error('storage write failed');
     return true;
   } catch (e) {
     storageAvailable = false;
@@ -133,16 +146,14 @@ function saveState() {
   }
 }
 
-/** Rebuild saved selections from the current catalogue.
- *  This drops obsolete records (including the removed MGT1040 lab entries)
- *  and prevents stale localStorage data from recreating the old timetable.
- */
+/** Rebuild saved selections from the current catalogue. */
 function normaliseSavedSelections() {
   const clean = {};
   const filled = new Set();   // "COURSE::type" that already has its one slot
+  const catalog = activeCourses();
   for (const saved of Object.values(selected)) {
     if (!saved || typeof saved !== 'object') continue;
-    const course = COURSES.find(c => c.code === saved.courseCode);
+    const course = catalog.find(c => c.code === saved.courseCode);
     if (!course) continue;
     const section = course.sections.find(sec =>
       sec.code === saved.sectionCode &&
@@ -197,7 +208,13 @@ function compareSections(a, b) {
 
 // The PDFs list slots by seat availability; the cards read better by slot.
 function sortSections() {
-  for (const course of COURSES) course.sections.sort(compareSections);
+  const seen = new Set();
+  const pools = typeof COURSES_BY_YEAR !== 'undefined' ? Object.values(COURSES_BY_YEAR) : [COURSES];
+  for (const pool of pools) {
+    if (seen.has(pool)) continue;
+    seen.add(pool);
+    for (const course of pool) course.sections.sort(compareSections);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -477,8 +494,9 @@ function branchBadges(course) {
 }
 
 function renderCourses() {
+  const catalog = activeCourses();
   const q = filters.q.trim().toLowerCase();
-  const list = COURSES.filter(c => {
+  const list = catalog.filter(c => {
     if (filters.branch !== 'all' && !branchesOf(c).includes(filters.branch)) return false;
     if (filters.cat !== 'all' && c.category !== filters.cat) return false;
     if (filters.type !== 'all' && c.type !== filters.type) return false;
@@ -497,7 +515,7 @@ function renderCourses() {
   const isFiltered = !!(q || filters.branch !== 'all' || filters.cat !== 'all' || filters.type !== 'all');
   if (meta) {
     meta.innerHTML = `
-      <span>Showing <b>${list.length}</b> of ${COURSES.length} courses</span>
+      <span>Showing <b>${list.length}</b> of ${catalog.length} courses</span>
       ${isFiltered ? `<button class="btn-reset-filters" id="reset-filters" type="button">Reset filters</button>` : ''}`;
     const resetBtn = $('#reset-filters');
     if (resetBtn) {
@@ -531,14 +549,14 @@ function renderCourses() {
 
   $$('#course-grid [data-toggle]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const course = COURSES.find(c => c.code === btn.dataset.code);
+      const course = catalog.find(c => c.code === btn.dataset.code);
       const section = course.sections.find(s => s.code === btn.dataset.slot && s.venue === btn.dataset.venue);
       toggleSection(course, section, btn);
     });
   });
   $$('#course-grid [data-register]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const course = COURSES.find(c => c.code === btn.dataset.register);
+      const course = catalog.find(c => c.code === btn.dataset.register);
       const missing = nextMissingSection(course);
       if (!missing) return;
       if (missing.section) {
@@ -560,12 +578,12 @@ function renderCourses() {
   });
 
   // hero stats
-  const totalSections = COURSES.reduce((a, c) => a + c.sections.length, 0);
+  const totalSections = catalog.reduce((a, c) => a + c.sections.length, 0);
   $('#hero-stats').innerHTML = `
-    <div class="hero-stat"><b>${COURSES.length}</b><span>courses</span></div>
+    <div class="hero-stat"><b>${catalog.length}</b><span>courses</span></div>
     <div class="hero-stat"><b>${totalSections}</b><span>sections</span></div>
     <div class="hero-stat"><b>Tue–Sat</b><span>class days</span></div>
-    <div class="hero-stat"><b>${COURSES.filter(c => c.credits === 4).length}</b><span>4-credit courses</span></div>`;
+    <div class="hero-stat"><b>${catalog.filter(c => c.credits === 4).length}</b><span>4-credit courses</span></div>`;
 }
 
 function cardHTML(course) {
@@ -826,7 +844,8 @@ function renderTimetable() {
 /* ------------------------------------------------------------------ */
 function saveTimetableText() {
   if (Object.keys(selected).length === 0) { toast('Nothing to save — add sections first', 'error'); return; }
-  const lines = ['Winter 2026–27 · Personal Timetable', '='.repeat(70)];
+  const yearLabel = (YEAR_META[currentYear] || YEAR_META['2']).label;
+  const lines = [`FFCS Planner · Fall Semester (${yearLabel})`, '='.repeat(70)];
   // Header
   lines.push('');
   lines.push('Period         ' + DAYS.map(d => d.padEnd(20)).join(''));
@@ -878,7 +897,7 @@ function saveTimetableText() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'Winter2026-27_timetable.txt';
+  a.download = `FFCS_Fall_Year${currentYear}_timetable.txt`;
   a.click();
   URL.revokeObjectURL(url);
   toast('Timetable saved as text file', 'success');
@@ -887,9 +906,10 @@ function saveTimetableText() {
 function downloadTimetableBackup() {
   if (Object.keys(selected).length === 0) { toast('Nothing to back up — add sections first', 'error'); return; }
   const backup = {
-    format: 'vitap-winter-planner',
+    format: 'vitap-ffcs-planner',
     version: 1,
-    semester: 'winter-2026-27',
+    semester: 'fall-semester',
+    year: currentYear,
     exportedAt: new Date().toISOString(),
     selections: Object.values(selected).map(({ courseCode, sectionCode, venue, type }) => ({ courseCode, sectionCode, venue, type })),
   };
@@ -897,7 +917,7 @@ function downloadTimetableBackup() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'Winter2026-27_timetable_backup.json';
+  a.download = `FFCS_Fall_Year${currentYear}_timetable_backup.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast('Timetable backup downloaded');
@@ -906,7 +926,7 @@ function downloadTimetableBackup() {
 async function restoreTimetableBackup(file) {
   if (file.size > 64 * 1024) throw new Error('Backup file is too large (maximum 64 KB).');
   const backup = JSON.parse(await file.text());
-  const entries = PlannerCore.validateBackup(backup, COURSES);
+  const entries = PlannerCore.validateBackup(backup, activeCourses());
   const restored = {};
   for (const { course, section } of entries) {
     restored[sectionKey(course, section)] = {
@@ -941,7 +961,7 @@ async function restoreTimetableBackup(file) {
 }
 
 /* Load the locally hosted export library only when the visitor requests a PNG. */
-const HTML2CANVAS_SRC = 'js/vendor/html2canvas.min.js?v=26';
+const HTML2CANVAS_SRC = 'js/vendor/html2canvas.min.js?v=27';
 let html2canvasLoading = null;
 
 function loadHtml2canvas() {
@@ -980,7 +1000,7 @@ async function saveTimetableImage() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'Winter2026-27_timetable.png';
+        a.download = `FFCS_Fall_Year${currentYear}_timetable.png`;
         a.click();
         URL.revokeObjectURL(url);
         resolve();
@@ -1182,18 +1202,54 @@ function initTheme() {
 /* ------------------------------------------------------------------ */
 /* Boot                                                                */
 /* ------------------------------------------------------------------ */
+function syncYearUI() {
+  const meta = YEAR_META[currentYear] || YEAR_META['2'];
+  $$('.year-tab').forEach(tab => {
+    const active = tab.dataset.year === currentYear;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-pressed', String(active));
+  });
+  const brandSub = $('#brand-sub');
+  if (brandSub) brandSub.textContent = `VIT-AP · Fall · ${meta.label}`;
+  const eyebrow = $('#hero-eyebrow');
+  if (eyebrow) eyebrow.textContent = `VIT-AP · Fall Semester FFCS · ${meta.label}`;
+  const note = $('#preview-note-text');
+  if (note) {
+    note.textContent = `Showing sample static course data for ${meta.label}. Final Fall Semester subjects, faculty, slots, and venues will be updated once VIT-AP publishes FFCS lists.`;
+  }
+  const printTitle = $('#print-head-title');
+  if (printTitle) printTitle.textContent = `Fall Semester (${meta.label}) · weekly timetable`;
+  document.title = `FFCS Planner · ${meta.label} · VIT-AP Fall Semester`;
+}
+
+function switchYear(year) {
+  const next = year === '3' ? '3' : '2';
+  if (next === currentYear) return;
+  currentYear = next;
+  expandedCourses.clear();
+  selected = loadState();
+  normaliseSavedSelections();
+  syncYearUI();
+  refreshAll();
+  const hash = location.hash || '';
+  history.replaceState(null, '', `?year=${currentYear}${hash}`);
+  toast(`Switched to ${YEAR_META[currentYear].label}`, 'info');
+}
+
 function boot() {
   initTheme();
   sortSections();
   bindFilters();
   normaliseSavedSelections();
   saveState();
+  syncYearUI();
   renderHeader();
   renderMiniWeek();
   renderSelections();
   renderCourses();
   if (view === 'timetable') renderTimetable();
   $$('.nav-tab').forEach(tab => tab.addEventListener('click', () => switchView(tab.dataset.view)));
+  $$('.year-tab').forEach(tab => tab.addEventListener('click', () => switchYear(tab.dataset.year)));
   if ($('#hero-open-tt')) $('#hero-open-tt').addEventListener('click', () => switchView('timetable'));
   if ($('#mini-week-open')) $('#mini-week-open').addEventListener('click', () => switchView('timetable'));
   window.addEventListener('hashchange', () => switchView(location.hash.replace('#', ''), { updateHash: false }));

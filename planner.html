@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta name="google-site-verification" content="b4TffC88QJJZiPkaB0fR9VJNgeLzIqiI1Ec2n8nTvog" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FFCS Planner · VIT-AP Fall Semester Course &amp; Timetable</title>
+  <meta name="description" content="VIT-AP FFCS Planner for Fall Semester (2nd & 3rd Year): browse 26 courses and 906 sections, pick one theory and one lab slot, and build a clash-free weekly timetable." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <meta name="author" content="FFCS Planner" />
+  <link rel="canonical" href="https://vitap-slots.vercel.app/planner.html" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FFCS Planner · VIT-AP Timetable Planner" />
+  <meta property="og:title" content="FFCS Planner · VIT-AP Fall Semester Course & Timetable" />
+  <meta property="og:description" content="Free VIT-AP FFCS timetable planner for Fall Semester — pick one theory and one lab slot per course and get a clash-free weekly timetable." />
+  <meta property="og:url" content="https://vitap-slots.vercel.app/planner.html" />
+  <meta property="og:image" content="https://vitap-slots.vercel.app/docs/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FFCS Planner — pick one theory and one lab slot per course and get a clash-free weekly timetable" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FFCS Planner · VIT-AP Fall Semester Course & Timetable" />
+  <meta name="twitter:description" content="Free VIT-AP FFCS timetable planner for Fall Semester — pick one theory and one lab slot per course and get a clash-free weekly timetable." />
+  <meta name="twitter:image" content="https://vitap-slots.vercel.app/docs/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=27" />
+
+  <!-- Vercel Web Analytics is loaded only on the deployed Vercel hostname. -->
+  <script src="js/analytics.js?v=27" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <noscript>
+    <p class="noscript-note">FFCS Planner needs JavaScript to build the course catalogue and your timetable. Please enable it and reload.</p>
+  </noscript>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-home" href="index.html" aria-label="Back to FFCS Planner home">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M3 9h18M9 4v16M15 4v16" opacity="0.55" />
+            <rect x="4.75" y="10.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" />
+            <rect x="10.75" y="14.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" opacity="0.65" />
+            <rect x="16.75" y="10.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">FFCS Planner</div>
+          <div class="brand-sub" id="brand-sub">VIT-AP · Fall Semester</div>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav-tab" data-view="courses">Courses</button>
+        <button class="nav-tab" data-view="timetable">Timetable</button>
+      </nav>
+      <div class="year-switch" role="group" aria-label="Select academic year">
+        <button class="year-tab" type="button" data-year="2" aria-pressed="true">2nd Year</button>
+        <button class="year-tab" type="button" data-year="3" aria-pressed="false">3rd Year</button>
+      </div>
+      <div class="header-right">
+        <div class="credit-pill" id="credit-pill"></div>
+        <button class="theme-toggle" id="theme-toggle" type="button"
+                aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <button class="hdr-clear" id="hdr-clear" title="Clear whole timetable" aria-label="Clear all sections from the timetable">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          <span>Clear all</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="preview-banner" role="note">
+      <div class="container preview-banner-inner">
+        <span class="preview-badge">Preview dataset</span>
+        <p id="preview-note-text">Showing sample static course data for 2nd Year. Final Fall Semester subjects, faculty, slots, and venues will be updated once VIT-AP publishes FFCS lists.</p>
+      </div>
+    </div>
+
+    <!-- ===================== COURSES VIEW ===================== -->
+    <section id="view-courses" class="view active">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="hero-eyebrow" id="hero-eyebrow">VIT-AP · Fall Semester FFCS · 2nd Year</p>
+            <h1 id="hero-title">Fall semester timetable planner</h1>
+            <p class="hero-lead">Browse the FFCS course catalogue, pair one theory and one lab slot per subject, and verify your Tue–Sat week with automatic clash detection.</p>
+            <div class="hero-actions">
+              <button class="btn-primary" id="hero-open-tt" type="button">Open weekly grid</button>
+              <a class="btn-ghost" href="#catalogue">Browse catalogue</a>
+            </div>
+            <div class="hero-stats" id="hero-stats">
+              <div class="hero-stat"><b>26</b><span>courses</span></div>
+              <div class="hero-stat"><b>906</b><span>sections</span></div>
+              <div class="hero-stat"><b>Tue–Sat</b><span>class days</span></div>
+              <div class="hero-stat"><b>24</b><span>4-credit courses</span></div>
+            </div>
+          </div>
+          <aside class="hero-preview" aria-label="Live weekly timetable preview">
+            <div class="mini-week-head">
+              <div>
+                <span class="mini-week-title">Week at a glance</span>
+                <span class="mini-week-sub" id="mini-week-sub">Tue–Sat · 08:00–19:10</span>
+              </div>
+              <button class="mini-week-link" id="mini-week-open" type="button">Full matrix</button>
+            </div>
+            <div class="mini-week-grid" id="mini-week-grid"></div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="container" id="catalogue">
+        <div class="filter-bar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <label class="sr-only" for="search-input">Search courses by code, title, faculty, or room</label>
+            <input id="search-input" type="search" placeholder="Search code, title, faculty, or room"
+                   autocomplete="off" spellcheck="false" aria-describedby="search-hint" />
+            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+            <span class="sr-only" id="search-hint">Matches course code, title, faculty name, or room. Press slash to focus this field.</span>
+          </div>
+          <div class="chips">
+            <div class="chip-group" role="group" aria-label="Filter by branch">
+              <span class="chip-label">Branch</span>
+              <button class="branch-chip active" aria-pressed="true" data-branch="all">All</button>
+              <button class="branch-chip" aria-pressed="false" data-branch="Common">Common</button>
+              <button class="branch-chip" aria-pressed="false" data-branch="MECH">MECH</button>
+              <button class="branch-chip" aria-pressed="false" data-branch="ECE">ECE</button>
+              <button class="branch-chip" aria-pressed="false" data-branch="CSE">CSE</button>
+              <button class="branch-chip" aria-pressed="false" data-branch="MIS">MIS</button>
+              <button class="branch-chip" aria-pressed="false" data-branch="MIC">MIC</button>
+            </div>
+            <div class="chip-group" role="group" aria-label="Filter by category">
+              <span class="chip-label">Category</span>
+              <button class="cat-chip active" aria-pressed="true" data-cat="all">All</button>
+              <button class="cat-chip" aria-pressed="false" data-cat="PC">PC</button>
+              <button class="cat-chip" aria-pressed="false" data-cat="PE">PE</button>
+              <button class="cat-chip" aria-pressed="false" data-cat="UC">UC</button>
+              <button class="cat-chip" aria-pressed="false" data-cat="UE">UE</button>
+            </div>
+            <div class="chip-group" role="group" aria-label="Filter by course type">
+              <span class="chip-label">Type</span>
+              <button class="type-chip active" aria-pressed="true" data-type="all">All</button>
+              <button class="type-chip" aria-pressed="false" data-type="Embedded Theory and Lab">Theory + Lab</button>
+              <button class="type-chip" aria-pressed="false" data-type="Embedded Theory and Project">Theory + Project</button>
+              <button class="type-chip" aria-pressed="false" data-type="Theory Only">Theory only</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalogue-meta" id="catalogue-meta"></div>
+        <h2 class="sr-only">Course catalogue</h2>
+        <div class="course-grid" id="course-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TIMETABLE VIEW ===================== -->
+    <section id="view-timetable" class="view">
+      <div class="container">
+        <div class="print-head">
+          <h2 id="print-head-title">Fall Semester · weekly timetable</h2>
+          <p>VIT-AP FFCS Planner · vitap-slots.vercel.app · classes Tuesday to Saturday</p>
+        </div>
+        <div class="tt-header">
+          <div>
+            <h2>Your weekly timetable</h2>
+            <p class="muted">Official Tue–Sat slot matrix with automatic clash prevention</p>
+          </div>
+          <div class="tt-toolbar" id="tt-toolbar"></div>
+        </div>
+        <div class="tt-stats" id="tt-stats"></div>
+
+        <!-- My selections / Clear all section -->
+        <section class="sel-panel" id="sel-panel" aria-labelledby="sel-title">
+          <div class="sel-head">
+            <div class="sel-title-wrap">
+              <div class="sel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </div>
+              <div>
+                <h3 id="sel-title">My selections</h3>
+                <p class="muted" id="sel-sub">No sections selected yet</p>
+              </div>
+            </div>
+            <div class="sel-actions">
+              <button class="btn-ghost sm" id="sel-clear-theory">Clear theory</button>
+              <button class="btn-ghost sm" id="sel-clear-labs">Clear labs</button>
+              <button class="btn-clear-all" id="sel-clear-all">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                Clear all
+              </button>
+            </div>
+          </div>
+          <div class="sel-list" id="sel-list"></div>
+        </section>
+
+        <div class="tt-legend" id="tt-legend"></div>
+        <div class="tt-grid" id="tt-grid"></div>
+      </div>
+    </section>
+
+    <section class="container about-block" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About this VIT-AP FFCS planner</h2>
+      <p>
+        FFCS Planner is a free timetable planner for <strong>VIT-AP Fall Semester</strong> registration,
+        supporting both 2nd Year and 3rd Year students. It keeps every theory and lab section in the
+        catalogue — slot code, room and instructor — so clashes can be spotted before the VTOP window opens.
+      </p>
+      <p>
+        Pick one theory slot and one lab slot per course and the planner blocks any section that
+        overlaps another, then draws the week on VIT-AP's Tue–Sat slot matrix. Everything stays in
+        your browser: no account, no upload, nothing to sign up for.
+      </p>
+
+      <h3 class="about-sub">Every course in the preview catalogue</h3>
+      <ul class="course-index">
+          <li><code>MEC4003</code> Internal Combustion Engines</li>
+          <li><code>MEC3002</code> Theory of Machines</li>
+          <li><code>MEC2018</code> Thermal Engineering Systems</li>
+          <li><code>MEC2005</code> Fundamentals of Manufacturing Processes</li>
+          <li><code>MAT1010</code> Probability and Statistics</li>
+          <li><code>MGT1040</code> Entrepreneurship</li>
+          <li><code>STS2011</code> Qualitative and Quantitative Skills Practice</li>
+          <li><code>ECE2003</code> Control Systems Engineering</li>
+          <li><code>ECE2006</code> Communication Systems</li>
+          <li><code>ECE2017</code> Sensor Systems and Data Acquisition</li>
+          <li><code>ECE3005</code> CMOS VLSI Design</li>
+          <li><code>CSE1022</code> Introduction to Programming</li>
+          <li><code>CSE1005</code> Software Engineering</li>
+          <li><code>CSE1006</code> Foundations for Data Analytics</li>
+          <li><code>CSE1007</code> Introduction to Cryptography</li>
+          <li><code>CSE1021</code> Foundations of Blockchain Technology</li>
+          <li><code>CSE2007</code> Database Management Systems</li>
+          <li><code>CSE2008</code> Operating Systems</li>
+          <li><code>CSE3001</code> Agile Development Process</li>
+          <li><code>CSE3002</code> Artificial Intelligence</li>
+          <li><code>ECE2015</code> Computer Architecture</li>
+          <li><code>SWE3001</code> Fundamentals of Computer Networks</li>
+          <li><code>SWE2006</code> Database Systems</li>
+          <li><code>SWE2004</code> Software Design and Architecture</li>
+          <li><code>ECE2016</code> Engineering Electromagnetics</li>
+          <li><code>CSE3008</code> Introduction to Machine Learning</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M3 9h18M9 4v16M15 4v16" opacity="0.55" />
+              <rect x="4.75" y="10.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" />
+              <rect x="10.75" y="14.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" opacity="0.65" />
+              <rect x="16.75" y="10.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">FFCS Planner</div>
+            <div class="brand-sub">Fall Semester · 2nd &amp; 3rd Year</div>
+          </div>
+        </div>
+        <p>An offline-first planning tool for building a clash-free semester timetable. Every selection is saved in your own browser — nothing is uploaded anywhere.</p>
+      </div>
+
+      <div class="footer-col footer-github">
+        <h4>GitHub</h4>
+        <a class="footer-gh-star" href="https://github.com/dommetipavan26-tech/Time_Table_planner" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Star this project</span>
+        </a>
+        <a class="footer-gh-link" href="https://github.com/dommetipavan26-tech/Time_Table_planner" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>Source repository<span class="sr-only"> on GitHub</span></span>
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Jump to</h4>
+        <ul>
+          <li><a class="footer-link" href="index.html">Landing page</a></li>
+          <li><a class="footer-link" href="#courses">Course catalogue</a></li>
+          <li><a class="footer-link" href="#timetable">Weekly timetable</a></li>
+          <li><a class="footer-link" href="#about">About &amp; catalogue</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>How it works</h4>
+        <ul>
+          <li>Classes run Tuesday to Saturday</li>
+          <li>One theory slot + one lab slot per course</li>
+          <li>Overlapping sections are blocked automatically</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="footer-year">2026</span> FFCS Planner</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span>Personal student project — not affiliated with VIT</span>
+      <a class="footer-top" href="#main">Back to top</a>
+    </div>
+  </footer>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Confirm dialog (in-page; native confirm() is blocked in sandboxed previews) -->
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      </div>
+      <h3 id="modal-title">Clear whole timetable?</h3>
+      <p id="modal-body" class="muted"></p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="modal-cancel">Cancel</button>
+        <button class="btn-solid-danger" id="modal-ok">Yes, clear all</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js?v=27"></script>
+  <script src="js/planner-core.js?v=27"></script>
+  <script src="js/app.js?v=27"></script>
+</body>
+</html>

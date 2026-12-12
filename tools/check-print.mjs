@@ -65,10 +65,10 @@ const page = await browser.newPage();
 // so the printable area is about 733 × 1047 px. Measure against that.
 await page.setViewport({ width: 733, height: 1047, deviceScaleFactor: 1 });
 await page.evaluateOnNewDocument((plan) => {
-  localStorage.setItem('winter26-planner-v4', JSON.stringify(plan));
+  localStorage.setItem('ffcs-fall-y2-v1', JSON.stringify(plan));
   localStorage.setItem('winterPlannerTheme', 'light');
 }, stored);
-await page.goto(URL_ARG, { waitUntil: 'networkidle2', timeout: 60000 });
+await page.goto(new URL('planner.html?year=2', URL_ARG).href, { waitUntil: 'networkidle2', timeout: 60000 });
 await page.evaluate(() => {
   const tab = [...document.querySelectorAll('.nav-tab')].find((t) => t.dataset.view === 'timetable');
   if (tab) tab.click();

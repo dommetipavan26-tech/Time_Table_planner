@@ -25,8 +25,9 @@ const URL_ARG = process.argv[2] || 'http://127.0.0.1:8080/';
 const WIDTHS = [320, 360, 390, 414, 768, 1024];
 const THEMES = ['light', 'dark'];
 const VIEWS = [
-  { name: 'courses', tab: 'courses' },
-  { name: 'timetable', tab: 'timetable' },
+  { name: 'landing', url: URL_ARG, tab: null },
+  { name: 'courses', url: new URL('planner.html?year=2', URL_ARG).href, tab: 'courses' },
+  { name: 'timetable', url: null, tab: 'timetable' },
 ];
 
 const problems = [];
@@ -54,13 +55,16 @@ for (const width of WIDTHS) {
     consoleErrors.push(`request failed: ${u}`);
   });
 
-  await page.goto(URL_ARG, { waitUntil: 'networkidle2', timeout: 60000 });
-
   for (const view of VIEWS) {
-    await page.evaluate((v) => {
-      const tab = [...document.querySelectorAll('.nav-tab')].find((t) => t.dataset.view === v);
-      if (tab) tab.click();
-    }, view.tab);
+    if (view.url) {
+      await page.goto(view.url, { waitUntil: 'networkidle2', timeout: 60000 });
+    }
+    if (view.tab) {
+      await page.evaluate((v) => {
+        const tab = [...document.querySelectorAll('.nav-tab')].find((t) => t.dataset.view === v);
+        if (tab) tab.click();
+      }, view.tab);
+    }
     await new Promise((r) => setTimeout(r, 120));
 
     const report = await page.evaluate((vw) => {

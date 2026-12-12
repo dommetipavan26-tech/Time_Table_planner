@@ -66,8 +66,10 @@
   }
 
   function validateBackup(backup, courses) {
-    if (!backup || backup.format !== 'vitap-winter-planner' || backup.version !== 1 || backup.semester !== 'winter-2026-27') {
-      throw new Error('This file is not a supported Winter 2026–27 planner backup.');
+    const validFormat = backup && (backup.format === 'vitap-ffcs-planner' || backup.format === 'vitap-winter-planner');
+    const validSemester = backup && (backup.semester === 'fall-semester' || backup.semester === 'winter-2026-27');
+    if (!validFormat || backup.version !== 1 || !validSemester) {
+      throw new Error('This file is not a supported FFCS Planner backup.');
     }
     if (!Array.isArray(backup.selections) || backup.selections.length > courses.length * 2) {
       throw new Error('The backup has an invalid selections list.');

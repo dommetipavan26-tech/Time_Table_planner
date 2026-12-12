@@ -36,15 +36,14 @@ for (const theme of THEMES) {
   if (theme === 'dark') {
     await page.evaluateOnNewDocument(() => localStorage.setItem('winterPlannerTheme', 'dark'));
   }
+  const plannerUrl = new URL('planner.html?year=2', URL_ARG).href;
   await page.goto(URL_ARG, { waitUntil: 'networkidle2', timeout: 60000 });
-  // make sure the dense states exist: one expanded card and a filled plan
-  await page.evaluate(() => {
-    const more = document.querySelector('.btn-more');
-    if (more) more.click();
-    const picks = [...document.querySelectorAll('.btn-select')].slice(0, 4);
-    picks.forEach((b) => b.click());
-  });
   await new Promise((r) => setTimeout(r, 250));
+  const landingView = await page.evaluate(() => {
+    document.querySelectorAll('.reveal-el').forEach((el) => el.classList.add('is-visible'));
+    document.querySelectorAll('.grid-artwork').forEach((el) => el.classList.add('is-drawn'));
+  });
+  await new Promise((r) => setTimeout(r, 150));
 
   const measure = () => page.evaluate(() => {
     const parse = (c) => {
@@ -128,9 +127,16 @@ for (const theme of THEMES) {
     return out;
   });
 
-  // Both views: the course cards (badges, section rows, credit blocks) and the
-  // timetable matrix are never on screen at the same time, so each is measured
-  // separately — a tab switch hides the other one from the walker.
+  // Measure landing page first, then navigate to planner.html for both views.
+  const landingReport = await measure();
+  await page.goto(plannerUrl, { waitUntil: 'networkidle2', timeout: 60000 });
+  await page.evaluate(() => {
+    const more = document.querySelector('.btn-more');
+    if (more) more.click();
+    const picks = [...document.querySelectorAll('.btn-select')].slice(0, 4);
+    picks.forEach((b) => b.click());
+  });
+  await new Promise((r) => setTimeout(r, 250));
   const coursesView = await measure();
   await page.evaluate(() => {
     const tab = [...document.querySelectorAll('.nav-tab')].find((t) => t.dataset.view === 'timetable');
@@ -140,7 +146,7 @@ for (const theme of THEMES) {
   const timetableView = await measure();
 
   let total = 0;
-  for (const [view, report] of [['courses', coursesView], ['timetable', timetableView]]) {
+  for (const [view, report] of [['landing', landingReport], ['courses', coursesView], ['timetable', timetableView]]) {
     total += report.checked;
     const label = `${theme} / ${view}`;
     if (report.fails.length) {
@@ -152,9 +158,9 @@ for (const theme of THEMES) {
     }
   }
   console.log(`\n=== ${theme} theme — ${total} text colours checked` +
-    ` (courses ${coursesView.checked} + timetable ${timetableView.checked}),` +
-    ` ${coursesView.skipped + timetableView.skipped} unmeasurable (gradient/image backdrop) ===`);
-  if (!coursesView.fails.length && !timetableView.fails.length) console.log('  ✓ every measured pair meets WCAG AA');
+    ` (landing ${landingReport.checked} + courses ${coursesView.checked} + timetable ${timetableView.checked}),` +
+    ` ${landingReport.skipped + coursesView.skipped + timetableView.skipped} unmeasurable (gradient/image backdrop) ===`);
+  if (!landingReport.fails.length && !coursesView.fails.length && !timetableView.fails.length) console.log('  ✓ every measured pair meets WCAG AA');
   await page.close();
 }
 

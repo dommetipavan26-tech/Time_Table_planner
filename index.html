@@ -4,11 +4,11 @@
   <meta name="google-site-verification" content="b4TffC88QJJZiPkaB0fR9VJNgeLzIqiI1Ec2n8nTvog" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIT-AP Time Table Planner · FFCS Winter 2026–27</title>
-  <meta name="description" content="Free VIT-AP time table planner for FFCS winter 2026–27: browse 26 courses and 906 sections, pick one theory and one lab slot, and get a clash-free weekly timetable." />
+  <title>FFCS Planner · VIT-AP Fall Semester Timetable Planner</title>
+  <meta name="description" content="Free VIT-AP FFCS timetable planner for Fall Semester (2nd & 3rd Year): browse courses, pair one theory and one lab slot, and build a clash-free Tue–Sat schedule." />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#f7f5f0" />
-  <meta name="author" content="Winter Planner" />
+  <meta name="author" content="FFCS Planner" />
   <link rel="canonical" href="https://vitap-slots.vercel.app/" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -17,21 +17,20 @@
 
   <!-- Social preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Winter Planner · VIT-AP Time Table Planner" />
-  <meta property="og:title" content="VIT-AP Time Table Planner · FFCS Winter 2026–27" />
-  <meta property="og:description" content="Free VIT-AP time table planner for FFCS Winter 2026–27 — pick one theory and one lab slot per course and get a clash-free weekly timetable." />
+  <meta property="og:site_name" content="FFCS Planner · VIT-AP Timetable Planner" />
+  <meta property="og:title" content="FFCS Planner · VIT-AP Fall Semester Timetable Planner" />
+  <meta property="og:description" content="Plan your VIT-AP Fall Semester FFCS timetable for 2nd Year and 3rd Year — pick one theory and one lab slot per course with automatic clash detection." />
   <meta property="og:url" content="https://vitap-slots.vercel.app/" />
   <meta property="og:image" content="https://vitap-slots.vercel.app/docs/og-image.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="VIT-AP Time Table Planner — pick one theory and one lab slot per course and get a clash-free weekly timetable" />
+  <meta property="og:image:alt" content="FFCS Planner — VIT-AP Fall Semester timetable planner for 2nd and 3rd year students" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="VIT-AP Time Table Planner · FFCS Winter 2026–27" />
-  <meta name="twitter:description" content="Free VIT-AP time table planner for FFCS Winter 2026–27 — pick one theory and one lab slot per course and get a clash-free weekly timetable." />
+  <meta name="twitter:title" content="FFCS Planner · VIT-AP Fall Semester Timetable Planner" />
+  <meta name="twitter:description" content="Plan your VIT-AP Fall Semester FFCS timetable for 2nd Year and 3rd Year — pick one theory and one lab slot per course with automatic clash detection." />
   <meta name="twitter:image" content="https://vitap-slots.vercel.app/docs/og-image.png" />
 
-  <!-- Structured data: what this page is, so search results can show it as a free web app -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,18 +39,18 @@
         "@type": "WebSite",
         "@id": "https://vitap-slots.vercel.app/#website",
         "url": "https://vitap-slots.vercel.app/",
-        "name": "Winter Planner",
-        "alternateName": ["VIT-AP Time Table Planner", "VITAP Time Table Planner", "VIT-AP FFCS Planner"],
-        "description": "Course catalogue and conflict-checked timetable planner for the Winter 2026–27 FFCS registration at VIT-AP.",
+        "name": "FFCS Planner",
+        "alternateName": ["VIT-AP FFCS Planner", "VIT-AP Time Table Planner", "VITAP Timetable Planner"],
+        "description": "Course catalogue and conflict-checked timetable planner for VIT-AP Fall Semester FFCS registration (2nd Year and 3rd Year).",
         "inLanguage": "en-IN"
       },
       {
         "@type": "WebApplication",
         "@id": "https://vitap-slots.vercel.app/#app",
-        "name": "VIT-AP Time Table Planner",
-        "alternateName": ["Winter Planner", "VITAP time table planner", "VIT-AP FFCS slot planner"],
-        "url": "https://vitap-slots.vercel.app/",
-        "description": "Browse 26 courses and 906 sections, pick one theory and one lab slot per course, and get an instant, conflict-checked weekly timetable.",
+        "name": "FFCS Planner",
+        "alternateName": ["VIT-AP Time Table Planner", "VIT-AP FFCS Slot Planner"],
+        "url": "https://vitap-slots.vercel.app/planner.html",
+        "description": "Browse courses for 2nd Year and 3rd Year, pair one theory and one lab slot per subject, and build a clash-free weekly Tue–Sat timetable.",
         "applicationCategory": "EducationalApplication",
         "applicationSubCategory": "Timetable planner",
         "operatingSystem": "Any device with a browser",
@@ -60,68 +59,69 @@
         "inLanguage": "en-IN",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
         "isPartOf": { "@id": "https://vitap-slots.vercel.app/#website" },
-        "screenshot": "https://vitap-slots.vercel.app/docs/og-image.png",
-        "featureList": [
-          "Every theory and lab section with slot, venue and instructor",
-          "One theory and one lab per course, with automatic clash detection",
-          "Weekly Tue–Sat timetable on the official slot matrix",
-          "Export the plan as text, image or PDF",
-          "Branch, category and type filters plus search by faculty or room"
-        ]
+        "screenshot": "https://vitap-slots.vercel.app/docs/og-image.png"
       },
       {
         "@type": "FAQPage",
         "@id": "https://vitap-slots.vercel.app/#faq",
         "inLanguage": "en-IN",
         "mainEntity": [
-              {
-                    "@type": "Question",
-                    "name": "Is this the official VIT-AP time table?",
-                    "acceptedAnswer": {
-                          "@type": "Answer",
-                          "text": "No. Winter Planner is a student project, not affiliated with VIT. It copies the sections published in the official slot timetable and VTOP registration lists so you can plan beforehand — always confirm and register on VTOP itself."
-                    }
-              },
-              {
-                    "@type": "Question",
-                    "name": "Do I need to log in to use it?",
-                    "acceptedAnswer": {
-                          "@type": "Answer",
-                          "text": "No account, no login and no upload. The planner runs entirely in your browser, and your picks are stored in that browser's local storage, so nobody — including us — can see your timetable."
-                    }
-              },
-              {
-                    "@type": "Question",
-                    "name": "How do I pick a slot?",
-                    "acceptedAnswer": {
-                          "@type": "Answer",
-                          "text": "Every course takes one theory slot and one lab slot. Open a course card, tap the slot you want and the planner draws it on the weekly matrix; a second theory slot or a second lab slot replaces the first, and any overlap with another course is blocked."
-                    }
-              },
-              {
-                    "@type": "Question",
-                    "name": "Which VIT-AP semester does this cover?",
-                    "acceptedAnswer": {
-                          "@type": "Answer",
-                          "text": "The winter semester 2026–27 FFCS registration, with classes Tuesday to Saturday. Slots, rooms and instructors come from the official Winter 2026-27 slot timetable and the registration print-outs."
-                    }
-              },
-              {
-                    "@type": "Question",
-                    "name": "Can I use it on my phone?",
-                    "acceptedAnswer": {
-                          "@type": "Answer",
-                          "text": "Yes. The catalogue, the weekly matrix and the export buttons work from a 320 px screen upwards, in light or dark mode, and the page keeps working once it has loaded."
-                    }
-              },
-              {
-                    "@type": "Question",
-                    "name": "Can I export or share the timetable?",
-                    "acceptedAnswer": {
-                          "@type": "Answer",
-                          "text": "You can copy the plan as text, save it as an image or print it as a PDF from the timetable view. Sharing the plan is manual — nothing leaves your device automatically."
-                    }
-              }
+          {
+            "@type": "Question",
+            "name": "Is this affiliated with VIT-AP or VTOP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This is an independent planning tool. Always verify final selections on the official VTOP portal before confirming your FFCS choices."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is this planner for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Built for VIT-AP 2nd Year and 3rd Year students preparing their Fall Semester theory and lab slot combinations ahead of FFCS registration."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does FFCS registration open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Official FFCS dates are announced by VIT-AP academics on VTOP and student email. Plan your preferred and backup slot combinations here beforehand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The interface adapts cleanly to phones, though a laptop or tablet gives you more space to compare Tue–Sat slots side by side."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my timetable sync with Google Calendar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Everything runs locally in your browser without cloud accounts. You can export your timetable as Print / PDF, PNG, plain text, or JSON backup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I want to change courses later?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your selections are saved automatically in local browser storage. Return anytime to swap theory or lab slots, or restore from a JSON backup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I share my timetable with friends?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Export your schedule as a PNG image or JSON file and share it with friends so you can coordinate matching theory and lab slots."
+            }
+          }
         ]
       }
     ]
@@ -131,338 +131,416 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=26" />
-
-  <!-- Vercel Web Analytics is loaded only on the deployed Vercel hostname. -->
-  <script src="js/analytics.js?v=26" defer></script>
+  <link rel="stylesheet" href="css/landing.css?v=27" />
+  <script src="js/analytics.js?v=27" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <noscript>
-    <p class="noscript-note">Winter Planner needs JavaScript to build the course catalogue and your timetable. Please enable it and reload.</p>
-  </noscript>
+  <header class="shell-wide topbar">
+    <a href="index.html" class="brand" aria-label="FFCS Planner Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 9h18M9 4v16M15 4v16" opacity="0.55" />
+          <rect x="4.75" y="10.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" />
+          <rect x="10.75" y="14.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" opacity="0.65" />
+          <rect x="16.75" y="10.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" />
+        </svg>
+      </span>
+      <span class="brand-name">FFCS Planner</span>
+    </a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <path d="M3 9h18M9 4v16M15 4v16" opacity="0.55" />
-            <rect x="4.75" y="10.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" />
-            <rect x="10.75" y="14.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" opacity="0.65" />
-            <rect x="16.75" y="10.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" />
-          </svg>
-        </div>
-        <div class="brand-text">
-          <div class="brand-name">Winter Planner</div>
-          <div class="brand-sub">VIT-AP · 2026–27 FFCS</div>
-        </div>
-      </div>
-      <nav class="nav" aria-label="Primary">
-        <button class="nav-tab" data-view="courses">Courses</button>
-        <button class="nav-tab" data-view="timetable">Timetable</button>
-      </nav>
-      <div class="header-right">
-        <div class="credit-pill" id="credit-pill"></div>
-        <button class="theme-toggle" id="theme-toggle" type="button"
-                aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
-        </button>
-        <button class="hdr-clear" id="hdr-clear" title="Clear whole timetable" aria-label="Clear all sections from the timetable">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-          <span>Clear all</span>
-        </button>
-      </div>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#how-it-works" class="topnav-link">
+        <span>How it works</span>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </a>
+      <a href="#faq" class="topnav-link">
+        <span>About</span>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </a>
+      <a href="https://github.com/dommetipavan26-tech/Time_Table_planner" class="github-link" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+        </svg>
+      </a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+      <a href="#start-planning" class="btn-dark">Plan your schedule</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- ===================== COURSES VIEW ===================== -->
-    <section id="view-courses" class="view active">
-      <div class="hero">
-        <div class="container hero-grid">
-          <div class="hero-content">
-            <p class="hero-eyebrow">VIT-AP · Winter semester 2026–27</p>
-            <h1>VIT-AP timetable planner</h1>
-            <p class="hero-lead">Browse the FFCS course catalogue, pair one theory and one lab slot per subject, and verify your Tue–Sat week with automatic clash detection.</p>
-            <div class="hero-actions">
-              <button class="btn-primary" id="hero-open-tt" type="button">Open weekly grid</button>
-              <a class="btn-ghost" href="#catalogue">Browse catalogue</a>
-            </div>
-            <div class="hero-stats" id="hero-stats">
-              <div class="hero-stat"><b>26</b><span>courses</span></div>
-              <div class="hero-stat"><b>906</b><span>sections</span></div>
-              <div class="hero-stat"><b>Tue–Sat</b><span>class days</span></div>
-              <div class="hero-stat"><b>24</b><span>4-credit courses</span></div>
-            </div>
-          </div>
-          <aside class="hero-preview" aria-label="Live weekly timetable preview">
-            <div class="mini-week-head">
-              <div>
-                <span class="mini-week-title">Week at a glance</span>
-                <span class="mini-week-sub" id="mini-week-sub">Tue–Sat · 08:00–19:10</span>
-              </div>
-              <button class="mini-week-link" id="mini-week-open" type="button">Full matrix</button>
-            </div>
-            <div class="mini-week-grid" id="mini-week-grid"></div>
-          </aside>
-        </div>
-      </div>
-
-      <div class="container" id="catalogue">
-        <div class="filter-bar">
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <label class="sr-only" for="search-input">Search courses by code, title, faculty, or room</label>
-            <input id="search-input" type="search" placeholder="Search code, title, faculty, or room"
-                   autocomplete="off" spellcheck="false" aria-describedby="search-hint" />
-            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
-            <span class="sr-only" id="search-hint">Matches course code, title, faculty name, or room. Press slash to focus this field.</span>
-          </div>
-          <div class="chips">
-            <div class="chip-group" role="group" aria-label="Filter by branch">
-              <span class="chip-label">Branch</span>
-              <button class="branch-chip active" aria-pressed="true" data-branch="all">All</button>
-              <button class="branch-chip" aria-pressed="false" data-branch="Common">Common</button>
-              <button class="branch-chip" aria-pressed="false" data-branch="MECH">MECH</button>
-              <button class="branch-chip" aria-pressed="false" data-branch="ECE">ECE</button>
-              <button class="branch-chip" aria-pressed="false" data-branch="CSE">CSE</button>
-              <button class="branch-chip" aria-pressed="false" data-branch="MIS">MIS</button>
-              <button class="branch-chip" aria-pressed="false" data-branch="MIC">MIC</button>
-            </div>
-            <div class="chip-group" role="group" aria-label="Filter by category">
-              <span class="chip-label">Category</span>
-              <button class="cat-chip active" aria-pressed="true" data-cat="all">All</button>
-              <button class="cat-chip" aria-pressed="false" data-cat="PC">PC</button>
-              <button class="cat-chip" aria-pressed="false" data-cat="PE">PE</button>
-              <button class="cat-chip" aria-pressed="false" data-cat="UC">UC</button>
-              <button class="cat-chip" aria-pressed="false" data-cat="UE">UE</button>
-            </div>
-            <div class="chip-group" role="group" aria-label="Filter by course type">
-              <span class="chip-label">Type</span>
-              <button class="type-chip active" aria-pressed="true" data-type="all">All</button>
-              <button class="type-chip" aria-pressed="false" data-type="Embedded Theory and Lab">Theory + Lab</button>
-              <button class="type-chip" aria-pressed="false" data-type="Embedded Theory and Project">Theory + Project</button>
-              <button class="type-chip" aria-pressed="false" data-type="Theory Only">Theory only</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="catalogue-meta" id="catalogue-meta"></div>
-        <h2 class="sr-only">Course catalogue</h2>
-        <div class="course-grid" id="course-grid"></div>
-      </div>
-    </section>
-
-    <!-- ===================== TIMETABLE VIEW ===================== -->
-    <section id="view-timetable" class="view">
-      <div class="container">
-        <div class="print-head">
-          <h2>Winter 2026–27 · weekly timetable</h2>
-          <p>VIT-AP FFCS planner · vitap-slots.vercel.app · classes Tuesday to Saturday</p>
-        </div>
-        <div class="tt-header">
-          <div>
-            <h2>Your weekly timetable</h2>
-            <p class="muted">Official Tue–Sat slot matrix with automatic clash prevention</p>
-          </div>
-          <div class="tt-toolbar" id="tt-toolbar"></div>
-        </div>
-        <div class="tt-stats" id="tt-stats"></div>
-
-        <!-- My selections / Clear all section -->
-        <section class="sel-panel" id="sel-panel" aria-labelledby="sel-title">
-          <div class="sel-head">
-            <div class="sel-title-wrap">
-              <div class="sel-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              </div>
-              <div>
-                <h3 id="sel-title">My selections</h3>
-                <p class="muted" id="sel-sub">No sections selected yet</p>
-              </div>
-            </div>
-            <div class="sel-actions">
-              <button class="btn-ghost sm" id="sel-clear-theory">Clear theory</button>
-              <button class="btn-ghost sm" id="sel-clear-labs">Clear labs</button>
-              <button class="btn-clear-all" id="sel-clear-all">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-                Clear all
-              </button>
-            </div>
-          </div>
-          <div class="sel-list" id="sel-list"></div>
-        </section>
-
-        <div class="tt-legend" id="tt-legend"></div>
-        <div class="tt-grid" id="tt-grid"></div>
-      </div>
-    </section>
-
-    <section class="container about-block" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About this VIT-AP timetable planner</h2>
-      <p>
-        Winter Planner is a free timetable planner for the <strong>VIT-AP FFCS winter semester
-        2026–27</strong> registration. It keeps every theory and lab section of the 26 courses in the
-        catalogue — slot code, room and instructor — so a clashing week can be spotted before the VTOP
-        window opens.
-      </p>
-      <p>
-        Pick one theory slot and one lab slot per course and the planner blocks any section that
-        overlaps another, then draws the week on VIT-AP's own Tue–Sat slot matrix. Everything stays in
-        your browser: no account, no upload, nothing to sign up for.
+    <section class="shell hero">
+      <div class="hero-tag">VIT-AP · Fall Semester FFCS</div>
+      <h1 class="hero-title">
+        <span class="hero-line-mask"><span class="hero-line">Plan your Fall semester</span></span>
+        <span class="hero-line-mask"><span class="hero-line">before VTOP opens</span></span>
+        <span class="hero-line-mask"><span class="hero-line">with zero clashes</span></span>
+      </h1>
+      <p class="hero-subtitle">
+        Browse courses, pair theory + lab slots, and build a clash-free Tue–Sat timetable for 2nd Year and 3rd Year students.
       </p>
 
-      <h3 class="about-sub">Every course in the catalogue</h3>
-      <ul class="course-index">
-          <li><code>MEC4003</code> Internal Combustion Engines</li>
-          <li><code>MEC3002</code> Theory of Machines</li>
-          <li><code>MEC2018</code> Thermal Engineering Systems</li>
-          <li><code>MEC2005</code> Fundamentals of Manufacturing Processes</li>
-          <li><code>MAT1010</code> Probability and Statistics</li>
-          <li><code>MGT1040</code> Entrepreneurship</li>
-          <li><code>STS2011</code> Qualitative and Quantitative Skills Practice</li>
-          <li><code>ECE2003</code> Control Systems Engineering</li>
-          <li><code>ECE2006</code> Communication Systems</li>
-          <li><code>ECE2017</code> Sensor Systems and Data Acquisition</li>
-          <li><code>ECE3005</code> CMOS VLSI Design</li>
-          <li><code>CSE1022</code> Introduction to Programming</li>
-          <li><code>CSE1005</code> Software Engineering</li>
-          <li><code>CSE1006</code> Foundations for Data Analytics</li>
-          <li><code>CSE1007</code> Introduction to Cryptography</li>
-          <li><code>CSE1021</code> Foundations of Blockchain Technology</li>
-          <li><code>CSE2007</code> Database Management Systems</li>
-          <li><code>CSE2008</code> Operating Systems</li>
-          <li><code>CSE3001</code> Agile Development Process</li>
-          <li><code>CSE3002</code> Artificial Intelligence</li>
-          <li><code>ECE2015</code> Computer Architecture</li>
-          <li><code>SWE3001</code> Fundamentals of Computer Networks</li>
-          <li><code>SWE2006</code> Database Systems</li>
-          <li><code>SWE2004</code> Software Design and Architecture</li>
-          <li><code>ECE2016</code> Engineering Electromagnetics</li>
-          <li><code>CSE3008</code> Introduction to Machine Learning</li>
-      </ul>
+      <div class="year-row">
+        <a href="planner.html?year=2" class="btn-year">
+          <span class="btn-year-badge" aria-hidden="true">02</span>
+          <span>2nd Year</span>
+          <svg class="btn-year-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
 
-      <h3 class="about-sub">Common questions</h3>
-      <dl class="faq">
-            <div class="faq-item">
-              <dt>Is this the official VIT-AP time table?</dt>
-              <dd>No. Winter Planner is a student project, not affiliated with VIT. It copies the sections published in the official slot timetable and VTOP registration lists so you can plan beforehand — always confirm and register on VTOP itself.</dd>
-            </div>
-            <div class="faq-item">
-              <dt>Do I need to log in to use it?</dt>
-              <dd>No account, no login and no upload. The planner runs entirely in your browser, and your picks are stored in that browser's local storage, so nobody — including us — can see your timetable.</dd>
-            </div>
-            <div class="faq-item">
-              <dt>How do I pick a slot?</dt>
-              <dd>Every course takes one theory slot and one lab slot. Open a course card, tap the slot you want and the planner draws it on the weekly matrix; a second theory slot or a second lab slot replaces the first, and any overlap with another course is blocked.</dd>
-            </div>
-            <div class="faq-item">
-              <dt>Which VIT-AP semester does this cover?</dt>
-              <dd>The winter semester 2026–27 FFCS registration, with classes Tuesday to Saturday. Slots, rooms and instructors come from the official Winter 2026-27 slot timetable and the registration print-outs.</dd>
-            </div>
-            <div class="faq-item">
-              <dt>Can I use it on my phone?</dt>
-              <dd>Yes. The catalogue, the weekly matrix and the export buttons work from a 320 px screen upwards, in light or dark mode, and the page keeps working once it has loaded.</dd>
-            </div>
-            <div class="faq-item">
-              <dt>Can I export or share the timetable?</dt>
-              <dd>You can copy the plan as text, save it as an image or print it as a PDF from the timetable view. Sharing the plan is manual — nothing leaves your device automatically.</dd>
-            </div>
-      </dl>
+        <a href="planner.html?year=3" class="btn-year">
+          <span class="btn-year-badge" aria-hidden="true">03</span>
+          <span>3rd Year</span>
+          <svg class="btn-year-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-dot"></span>
+        <span>Scroll</span>
+      </div>
     </section>
 
+    <section class="shell hero-grid-section" aria-label="Sample timetable grid preview">
+      <div class="grid-artwork hero-grid-artwork" id="hero-grid" role="img" aria-label="Ruled timetable grid with sample theory slot A1+TA1 and lab slot L3+L4">
+        <svg class="grid-lines-svg" viewBox="0 0 1100 538" preserveAspectRatio="none" aria-hidden="true">
+          <g class="grid-lines-clip" stroke="currentColor" stroke-width="1">
+            <line x1="55" y1="0" x2="55" y2="538" />
+            <line x1="110" y1="0" x2="110" y2="538" />
+            <line x1="165" y1="0" x2="165" y2="538" />
+            <line x1="220" y1="0" x2="220" y2="538" />
+            <line x1="275" y1="0" x2="275" y2="538" />
+            <line x1="330" y1="0" x2="330" y2="538" />
+            <line x1="385" y1="0" x2="385" y2="538" />
+            <line x1="440" y1="0" x2="440" y2="538" />
+            <line x1="495" y1="0" x2="495" y2="538" />
+            <line x1="550" y1="0" x2="550" y2="538" />
+            <line x1="605" y1="0" x2="605" y2="538" />
+            <line x1="660" y1="0" x2="660" y2="538" />
+            <line x1="715" y1="0" x2="715" y2="538" />
+            <line x1="770" y1="0" x2="770" y2="538" />
+            <line x1="825" y1="0" x2="825" y2="538" />
+            <line x1="880" y1="0" x2="880" y2="538" />
+            <line x1="935" y1="0" x2="935" y2="538" />
+            <line x1="990" y1="0" x2="990" y2="538" />
+            <line x1="1045" y1="0" x2="1045" y2="538" />
+            <line x1="0" y1="89.67" x2="1100" y2="89.67" />
+            <line x1="0" y1="179.33" x2="1100" y2="179.33" />
+            <line x1="0" y1="269" x2="1100" y2="269" />
+            <line x1="0" y1="358.67" x2="1100" y2="358.67" />
+            <line x1="0" y1="448.33" x2="1100" y2="448.33" />
+          </g>
+        </svg>
+
+        <div class="sample-block sample-block-1 hero-block-1">
+          <div class="sample-block-top">
+            <span class="slot-chip slot-chip-theory">T</span>
+            <span class="slot-meta">
+              <span class="slot-dot slot-dot-theory"></span>
+              <span>3 cr</span>
+            </span>
+          </div>
+          <div class="slot-code">A1+TA1</div>
+        </div>
+
+        <div class="sample-block sample-block-2 hero-block-2">
+          <div class="sample-block-top">
+            <span class="slot-chip slot-chip-lab">Lab</span>
+            <span class="slot-meta">
+              <span class="slot-dot slot-dot-lab"></span>
+              <span>1 cr</span>
+            </span>
+          </div>
+          <div class="slot-code">L3+L4</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell start-planning" id="start-planning">
+      <h2 class="section-title reveal-el">Pick your year. Start planning.</h2>
+      <div class="year-row reveal-el reveal-delay-1">
+        <a href="planner.html?year=2" class="btn-year">
+          <span class="btn-year-badge" aria-hidden="true">02</span>
+          <span>2nd Year</span>
+          <svg class="btn-year-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+
+        <a href="planner.html?year=3" class="btn-year">
+          <span class="btn-year-badge" aria-hidden="true">03</span>
+          <span>3rd Year</span>
+          <svg class="btn-year-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="shell how-it-works" id="how-it-works">
+      <p class="eyebrow">How it works</p>
+      <div class="steps-grid">
+        <article class="step-card reveal-el">
+          <div class="step-num">01</div>
+          <h3 class="step-title">Browse &amp; filter courses</h3>
+          <p class="step-body">View Fall semester theory and lab offerings with instructor, credits, room, and slot details.</p>
+        </article>
+
+        <article class="step-card step-card-2 reveal-el">
+          <div class="step-num">02</div>
+          <h3 class="step-title">Pair 1 theory + 1 lab</h3>
+          <p class="step-body">Select one theory and one lab slot per subject. The planner blocks overlapping slots automatically.</p>
+        </article>
+
+        <article class="step-card step-card-3 reveal-el">
+          <div class="step-num">03</div>
+          <h3 class="step-title">Export your timetable</h3>
+          <p class="step-body">Save as Print / PDF, PNG image, plain text, or a restorable JSON backup straight from your browser.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell faq-section" id="faq">
+      <h2 class="section-title">Frequently asked questions</h2>
+      <div class="faq-grid">
+        <div class="faq-col">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span class="faq-question">Is this affiliated with VIT-AP or VTOP?</span>
+              <span class="faq-chip" aria-hidden="true">
+                <svg class="faq-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <svg class="faq-icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">No. This is an independent planning tool. Always verify final selections on the official VTOP portal before confirming your FFCS choices.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Who is this planner for?</span>
+              <span class="faq-chip" aria-hidden="true">
+                <svg class="faq-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <svg class="faq-icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Built for VIT-AP 2nd Year and 3rd Year students preparing their Fall Semester theory and lab slot combinations ahead of FFCS registration.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">When does FFCS registration open?</span>
+              <span class="faq-chip" aria-hidden="true">
+                <svg class="faq-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <svg class="faq-icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Official FFCS dates are announced by VIT-AP academics on VTOP and student email. Plan your preferred and backup slot combinations here beforehand.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-col">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Can I use this on my phone?</span>
+              <span class="faq-chip" aria-hidden="true">
+                <svg class="faq-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <svg class="faq-icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Yes. The interface adapts cleanly to phones, though a laptop or tablet gives you more space to compare Tue–Sat slots side by side.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Does my timetable sync with Google Calendar?</span>
+              <span class="faq-chip" aria-hidden="true">
+                <svg class="faq-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <svg class="faq-icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Everything runs locally in your browser without cloud accounts. You can export your timetable as Print / PDF, PNG, plain text, or JSON backup.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">What if I want to change courses later?</span>
+              <span class="faq-chip" aria-hidden="true">
+                <svg class="faq-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <svg class="faq-icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Your selections are saved automatically in local browser storage. Return anytime to swap theory or lab slots, or restore from a JSON backup.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Can I share my timetable with friends?</span>
+              <span class="faq-chip" aria-hidden="true">
+                <svg class="faq-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <svg class="faq-icon-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Yes. Export your schedule as a PNG image or JSON file and share it with friends so you can coordinate matching theory and lab slots.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="brand">
-          <div class="brand-logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <path d="M3 9h18M9 4v16M15 4v16" opacity="0.55" />
-              <rect x="4.75" y="10.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" />
-              <rect x="10.75" y="14.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" opacity="0.65" />
-              <rect x="16.75" y="10.75" width="2.5" height="3.5" rx="0.5" fill="currentColor" stroke="none" />
-            </svg>
+  <footer class="shell-wide footer">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand-title">FFCS Planner</p>
+        <p class="footer-brand-sub">Built for VIT-AP students · Fall Semester</p>
+      </div>
+
+      <div class="grid-artwork grid-artwork-footer" id="footer-grid" role="img" aria-label="Ruled timetable grid with sample theory slot A1+TA1 and lab slot L3+L4">
+        <svg class="grid-lines-svg" viewBox="0 0 580 304" preserveAspectRatio="none" aria-hidden="true">
+          <g class="grid-lines-clip" stroke="currentColor" stroke-width="1">
+            <line x1="58" y1="0" x2="58" y2="304" />
+            <line x1="116" y1="0" x2="116" y2="304" />
+            <line x1="174" y1="0" x2="174" y2="304" />
+            <line x1="232" y1="0" x2="232" y2="304" />
+            <line x1="290" y1="0" x2="290" y2="304" />
+            <line x1="348" y1="0" x2="348" y2="304" />
+            <line x1="406" y1="0" x2="406" y2="304" />
+            <line x1="464" y1="0" x2="464" y2="304" />
+            <line x1="522" y1="0" x2="522" y2="304" />
+            <line x1="0" y1="60.8" x2="580" y2="60.8" />
+            <line x1="0" y1="121.6" x2="580" y2="121.6" />
+            <line x1="0" y1="182.4" x2="580" y2="182.4" />
+            <line x1="0" y1="243.2" x2="580" y2="243.2" />
+          </g>
+        </svg>
+
+        <div class="sample-block sample-block-1 footer-block-1">
+          <div class="sample-block-top">
+            <span class="slot-chip slot-chip-theory">T</span>
+            <span class="slot-meta">
+              <span class="slot-dot slot-dot-theory"></span>
+              <span>3 cr</span>
+            </span>
           </div>
-          <div class="brand-text">
-            <div class="brand-name">Winter Planner</div>
-            <div class="brand-sub">Winter 2026–27 · FFCS registration</div>
-          </div>
+          <div class="slot-code">A1+TA1</div>
         </div>
-        <p>An offline-first planning tool for building a clash-free semester timetable. Every selection is saved in your own browser — nothing is uploaded anywhere.</p>
-      </div>
 
-      <div class="footer-col footer-github">
-        <h4>GitHub</h4>
-        <a class="footer-gh-star" href="https://github.com/dommetipavan26-tech/Time_Table_planner" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span>Star this project</span>
-        </a>
-        <a class="footer-gh-link" href="https://github.com/dommetipavan26-tech/Time_Table_planner" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          <span>Source repository<span class="sr-only"> on GitHub</span></span>
-        </a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Jump to</h4>
-        <ul>
-          <li><a class="footer-link" href="#courses">Course catalogue</a></li>
-          <li><a class="footer-link" href="#timetable">Weekly timetable</a></li>
-          <li><a class="footer-link" href="#courses">Search by faculty</a></li>
-          <li><a class="footer-link" href="#about">About &amp; questions</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>How it works</h4>
-        <ul>
-          <li>Classes run Tuesday to Saturday</li>
-          <li>One theory slot + one lab slot per course</li>
-          <li>Overlapping sections are blocked automatically</li>
-        </ul>
+        <div class="sample-block sample-block-2 footer-block-2">
+          <div class="sample-block-top">
+            <span class="slot-chip slot-chip-lab">Lab</span>
+            <span class="slot-meta">
+              <span class="slot-dot slot-dot-lab"></span>
+              <span>1 cr</span>
+            </span>
+          </div>
+          <div class="slot-code">L3+L4</div>
+        </div>
       </div>
     </div>
 
-    <div class="container footer-bottom">
-      <span>© <span id="footer-year">2026</span> Winter Planner</span>
-      <span class="footer-dot" aria-hidden="true">·</span>
-      <span>Personal student project — not affiliated with VIT</span>
-      <a class="footer-top" href="#main">Back to top</a>
+    <div class="footer-bottom">
+      <p class="footer-note">
+        Course data is stored locally in your browser. Nothing is uploaded to a server.<br />
+        This project is not affiliated with VIT-AP or VTOP.
+      </p>
+      <a href="https://github.com/dommetipavan26-tech/Time_Table_planner" class="github-link" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+        </svg>
+      </a>
     </div>
+
+    <p class="footer-copy">© <span id="footer-year">2026</span> FFCS Planner · Made with care for VIT-AP students</p>
   </footer>
 
-  <div id="toasts" class="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
-
-  <!-- Confirm dialog (in-page; native confirm() is blocked in sandboxed previews) -->
-  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal">
-      <div class="modal-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-      </div>
-      <h3 id="modal-title">Clear whole timetable?</h3>
-      <p id="modal-body" class="muted"></p>
-      <div class="modal-actions">
-        <button class="btn-ghost" id="modal-cancel">Cancel</button>
-        <button class="btn-solid-danger" id="modal-ok">Yes, clear all</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="js/data.js?v=26"></script>
-  <script src="js/planner-core.js?v=26"></script>
-  <script src="js/app.js?v=26"></script>
+  <script src="js/landing.js?v=27"></script>
 </body>
 </html>

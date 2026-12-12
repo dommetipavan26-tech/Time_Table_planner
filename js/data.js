@@ -1537,3 +1537,10 @@ const COURSES = [
     ],
   },
 ];
+
+// Year-scoped datasets: currently both 2nd Year and 3rd Year share the static preview catalogue.
+// Replace each array independently when VIT-AP publishes Fall Semester FFCS course lists.
+const COURSES_BY_YEAR = {
+  '2': COURSES,
+  '3': COURSES,
+};

@@ -229,6 +229,71 @@ button, input {
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.year-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+.year-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.year-tab:hover { color: var(--ink); }
+.year-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.preview-banner {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+
+.preview-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.preview-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-xs);
+  background: var(--accent-soft);
+  color: var(--theory);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.preview-banner p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
 }
 
 .brand-logo {
@@ -1901,6 +1966,8 @@ thead tr:nth-child(4) .matrix-time {
   .header-inner { flex-wrap: wrap; gap: 10px; }
   .nav { order: 3; width: 100%; margin-left: 0; }
   .nav-tab { flex: 1; text-align: center; }
+  .year-switch { order: 4; width: 100%; }
+  .year-tab { flex: 1; text-align: center; }
 
   .course-grid { grid-template-columns: 1fr; }
 
@@ -2031,7 +2098,7 @@ thead tr:nth-child(4) .matrix-time {
   html, body { background: #ffffff !important; color: #111111 !important; }
   body { margin: 0 !important; }
 
-  .site-header, .hero, .nav, .filter-bar, .sel-panel, .site-footer, .about-block,
+  .site-header, .preview-banner, .hero, .nav, .year-switch, .filter-bar, .sel-panel, .site-footer, .about-block,
   .skip-link, .noscript-note, .toasts, .modal-backdrop, .theme-toggle,
   .tt-header, .tt-stats, .matrix-empty-note, .matrix-scroll-note { display: none !important; }
   #view-courses { display: none !important; }
