@@ -97,23 +97,18 @@ markup is. In rough order of impact:
 Forget paid “SEO submission” services, directory spam and link farms — for a free student tool they
 do nothing but add noise.
 
-## 6. What the page now does for search (already in the repo)
+## 6. What the site now does for search (already in the repo)
 
-- **Title:** `VIT-AP Time Table Planner · FFCS Winter 2026–27` (50 characters, keyword first).
-- **H1:** “VIT-AP time table planner” with the tagline underneath — previously the H1 was only
-  “Plan your semester, section by section.”, which told Google nothing.
-- **Description:** 164 characters naming VIT-AP, FFCS, the course/section counts and the promise.
-- **Static copy:** an About section plus a **list of all 26 courses** and six FAQs, so the page has
-  real text without JavaScript — the catalogue itself is rendered client-side.
-- **Schema:** `WebSite` + `WebApplication` (with `alternateName`: “VITAP Time Table Planner”,
-  “VIT-AP FFCS Planner”) + `FAQPage` mirroring the visible questions.
-- **Crawl basics:** canonical, `robots.txt` with the sitemap, single-URL `sitemap.xml`, `index,
-  follow, max-image-preview:large`, no `noindex` anywhere.
-- **Fast first paint:** no third-party script in the critical path (`html2canvas` is fetched on demand
-  for the PNG export), one CSS file, fonts with `display=swap`.
-- **`tools/validate-data.mjs` now fails the build** if the title stops naming VIT-AP, if the
-  description leaves 90–175 characters, if the static course list drifts from `js/data.js`, or if a
-  FAQ schema question is not visible on the page.
+- **Landing page (`index.html`):**
+  - **Title:** `FFCS Planner · VIT-AP Fall Semester Timetable Planner` (54 characters, keyword-first).
+  - **H1:** `Plan your Fall semester before VTOP opens with zero clashes`, with direct links to `planner.html?year=2` and `planner.html?year=3`.
+  - **Description:** 162 characters naming VIT-AP, FFCS, Fall Semester, and 2nd & 3rd Year clash-free scheduling.
+  - **Schema:** `WebSite` + `WebApplication` + `FAQPage` JSON-LD mirroring the 7 visible FAQ items on the landing page.
+- **Planner page (`planner.html`):**
+  - Static About section plus a **list of all 26 courses** (`<ul class="course-index">`), so crawlers see real course codes and titles without running JavaScript.
+- **Crawl basics:** canonical links, `robots.txt` advertising the sitemap, 2-URL `sitemap.xml` (`/` and `/planner.html`), `index, follow, max-image-preview:large`, and no `noindex` on production.
+- **Fast first paint:** no third-party script in the critical path (`html2canvas` is fetched on demand for PNG export), strict CSP-compliant external CSS/JS, and fonts with `display=swap`.
+- **`tools/validate-data.mjs` fails the build** if the title stops naming VIT-AP, if the description leaves 90–175 characters, if the static course list or hero stats in `planner.html` drift from `js/data.js`, or if any FAQ schema question is missing from `index.html`.
 
 ## 7. How to tell it is working
 

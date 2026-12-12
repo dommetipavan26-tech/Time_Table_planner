@@ -1,5 +1,7 @@
 # Catalogue data provenance
 
+> **Preview dataset notice:** Both **2nd Year** and **3rd Year** (`COURSES_BY_YEAR` in `js/data.js`) currently share the static 26-course / 906-section preview catalogue below until VIT-AP publishes the official Fall Semester FFCS course lists.
+
 The planner is a student-maintained transcription, not a VIT-AP feed. The catalogue in `js/data.js` records the source class used for each course group:
 
 | Courses | Source described in `js/data.js` | Transcription caveat |
@@ -20,4 +22,4 @@ The source documents and screenshots are not included in this repository, and th
 
 **Before registering:** verify the current slot, venue, instructor, credits and availability on VTOP and in the official semester documents. The planner does not show seat availability and is not affiliated with VIT or VTOP.
 
-The most recent automated catalogue-integrity check recorded in this change is **2026-11-20**. This is a date for the repository checks, not a claim that every source record was re-verified with VIT-AP on that date. When updating data, keep the source notes in `js/data.js` and this table aligned, and record the course group and date of any manual source re-check in the change description.
+The most recent automated catalogue-integrity check recorded in this change is **2026-12-13**. This is a date for the repository checks, not a claim that every source record was re-verified with VIT-AP on that date. When updating data for Fall Semester 2nd Year and 3rd Year lists, keep `COURSES_BY_YEAR`, the source notes in `js/data.js`, and this table aligned, and record the course group and date of any manual source re-check in the change description.

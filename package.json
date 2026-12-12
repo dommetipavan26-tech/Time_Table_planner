@@ -1,8 +1,8 @@
 {
-  "name": "winter-planner-tooling",
-  "version": "1.0.0",
+  "name": "ffcs-planner-tooling",
+  "version": "2.0.0",
   "private": true,
-  "description": "Development-only tooling for the static Winter Planner",
+  "description": "Development-only tooling for the static FFCS Planner",
   "scripts": {
     "test": "node --test tools/*.test.mjs",
     "validate": "node tools/validate-data.mjs && node tools/check-links.mjs",

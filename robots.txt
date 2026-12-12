@@ -1,6 +1,5 @@
-# Winter Planner — https://vitap-slots.vercel.app/
-# Everything on the site is public: one page, the course catalogue and the
-# slot planner behind it. Nothing here needs a crawler to stay out.
+# FFCS Planner — https://vitap-slots.vercel.app/
+# Public landing page (/) and multi-year timetable planner (/planner.html).
 
 User-agent: *
 Allow: /
