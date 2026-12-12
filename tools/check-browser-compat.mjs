@@ -12,8 +12,22 @@ for (const engine of [chromium, firefox, webkit]) {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   try {
-    await page.goto(`${baseUrl}#courses`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    // Verify landing page loads in light mode by default, syncs dark theme into planner.html, and routes 2nd/3rd Year.
+    await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForSelector('a[href="planner.html?year=2"]', { timeout: 15000 });
+    const landingInitialTheme = await page.locator('html').getAttribute('data-theme');
+    if (landingInitialTheme === 'dark') throw new Error('landing page did not default to light theme');
+
+    await page.locator('#theme-toggle').click();
+    if (await page.locator('html').getAttribute('data-theme') !== 'dark') {
+      throw new Error('landing page theme toggle did not switch to dark');
+    }
+
+    await page.locator('a[href="planner.html?year=2"]').first().click();
     await page.waitForSelector('#course-grid .course-card', { timeout: 15000 });
+    if (await page.locator('html').getAttribute('data-theme') !== 'dark') {
+      throw new Error('dark theme from landing page did not persist into planner.html');
+    }
 
     const initialCards = await page.locator('#course-grid .course-card').count();
     if (initialCards < 1) throw new Error('course catalogue did not render');
@@ -31,11 +45,11 @@ for (const engine of [chromium, firefox, webkit]) {
     await page.locator('.nav-tab[data-view="timetable"]').click();
     await page.locator('.schedule-table').waitFor({ state: 'visible' });
 
-    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('winter26-planner-v4') || '{}'));
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('ffcs-fall-y2-v1') || '{}'));
     const first = Object.values(saved)[0];
     if (!first) throw new Error('selection was not saved');
     const backup = {
-      format: 'vitap-winter-planner', version: 1, semester: 'winter-2026-27',
+      format: 'vitap-ffcs-planner', version: 1, semester: 'fall-semester',
       selections: [{ courseCode: first.courseCode, sectionCode: first.sectionCode, venue: first.venue, type: first.type }],
     };
     const download = page.waitForEvent('download');
@@ -51,7 +65,7 @@ for (const engine of [chromium, firefox, webkit]) {
     await page.locator('#modal').waitFor({ state: 'visible' });
     await page.locator('#modal-ok').click();
     await page.locator('#modal').waitFor({ state: 'hidden' });
-    const afterRestore = await page.evaluate(() => JSON.parse(localStorage.getItem('winter26-planner-v4') || '{}'));
+    const afterRestore = await page.evaluate(() => JSON.parse(localStorage.getItem('ffcs-fall-y2-v1') || '{}'));
     if (Object.keys(afterRestore).length !== 1) throw new Error('backup restore did not replace the selection set');
 
     const themeBefore = await page.locator('html').getAttribute('data-theme');
@@ -60,7 +74,7 @@ for (const engine of [chromium, firefox, webkit]) {
     if (themeBefore === themeAfter) throw new Error('theme toggle did not change the theme');
     if (pageErrors.length) throw new Error(`uncaught page error: ${pageErrors.join('; ')}`);
 
-    console.log(`✓ ${engine.name()}: catalogue, filters, timetable, local persistence, backup/restore and theme toggle`);
+    console.log(`✓ ${engine.name()}: landing, theme sync, catalogue, filters, timetable, persistence, backup/restore and year routes`);
   } catch (error) {
     failures.push(`${engine.name()}: ${error.message}`);
   } finally {

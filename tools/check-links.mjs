@@ -33,7 +33,8 @@ const HOST_SERVED = [/^\/_vercel\//, /^\/\.well-known\//];
 /* ------------------------------------------------------------------ */
 /* Markup                                                              */
 /* ------------------------------------------------------------------ */
-const html = read('index.html');
+const landingHtml = read('index.html');
+const html = read('planner.html');
 const appSrc = read('js/app.js');
 
 const attrAll = (source, attr) =>
@@ -41,44 +42,53 @@ const attrAll = (source, attr) =>
 
 const isExternal = (url) => /^[a-z][a-z0-9+.-]*:/i.test(url) && !/^\.{0,2}\//i.test(url);
 
-/* Every href / src / action reference in the document. */
+/* Every href / src / action reference in index.html and planner.html. */
 let linkCount = 0;
-for (const attr of ['href', 'src', 'poster', 'action']) {
-  for (const raw of attrAll(html, attr)) {
-    if (!raw) continue;
-    if (/^(mailto|tel|javascript|data|blob):/i.test(raw) || raw === '#') continue;
+for (const [docName, docHtml] of [['index.html', landingHtml], ['planner.html', html]]) {
+  for (const attr of ['href', 'src', 'poster', 'action']) {
+    for (const raw of attrAll(docHtml, attr)) {
+      if (!raw) continue;
+      if (/^(mailto|tel|javascript|data|blob):/i.test(raw) || raw === '#') continue;
 
-    if (isExternal(raw)) {
-      linkCount += 1;
-      if (!/^https:\/\//i.test(raw)) fail(`${attr}="${raw}" is external but not https`);
-      continue;
-    }
-
-    if (raw.startsWith('#')) {
-      linkCount += 1;
-      const id = raw.slice(1);
-      if (APP_ROUTES.has(id)) continue;
-      if (!new RegExp(`\\bid\\s*=\\s*"${id}"`).test(html)) {
-        fail(`href="${raw}" — no element with id "${id}" in index.html`);
+      if (isExternal(raw)) {
+        linkCount += 1;
+        if (!/^https:\/\//i.test(raw)) fail(`${docName}: ${attr}="${raw}" is external but not https`);
+        continue;
       }
-      continue;
+
+      if (raw.startsWith('#')) {
+        linkCount += 1;
+        const id = raw.slice(1);
+        if (docName === 'planner.html' && APP_ROUTES.has(id)) continue;
+        if (!new RegExp(`\\bid\\s*=\\s*"${id}"`).test(docHtml)) {
+          fail(`${docName}: href="${raw}" — no element with id "${id}"`);
+        }
+        continue;
+      }
+
+      linkCount += 1;
+      const clean = raw.split(/[?#]/)[0];
+      if (!clean) continue;
+      if (HOST_SERVED.some((re) => re.test(clean))) continue;
+
+      const rel = clean.replace(/^\//, '');
+      if (!existsSync(join(ROOT, rel))) fail(`${docName}: ${attr}="${raw}" — ${rel} is not in the repo`);
     }
-
-    linkCount += 1;
-    const clean = raw.split(/[?#]/)[0];
-    if (!clean) continue;                        // e.g. "?v=10" only
-    if (HOST_SERVED.some((re) => re.test(clean))) continue;
-
-    const rel = clean.replace(/^\//, '');
-    if (!existsSync(join(ROOT, rel))) fail(`${attr}="${raw}" — ${rel} is not in the repo`);
   }
-}
 
-/* External links opened in a new tab must not leak window.opener. */
-for (const tag of html.match(/<a\b[^>]*>/g) || []) {
-  if (!/target\s*=\s*"_blank"/i.test(tag)) continue;
-  const href = (tag.match(/href\s*=\s*"([^"]*)"/) || [])[1] || '(none)';
-  if (!/rel\s*=\s*"[^"]*noopener/i.test(tag)) fail(`<a href="${href}" target="_blank"> is missing rel="noopener"`);
+  for (const tag of docHtml.match(/<a\b[^>]*>/g) || []) {
+    if (!/target\s*=\s*"_blank"/i.test(tag)) continue;
+    const href = (tag.match(/href\s*=\s*"([^"]*)"/) || [])[1] || '(none)';
+    if (!/rel\s*=\s*"[^"]*noopener/i.test(tag)) fail(`${docName}: <a href="${href}" target="_blank"> is missing rel="noopener"`);
+  }
+
+  for (const [attrs] of docHtml.matchAll(/<script\b([^>]*)>/gi)) {
+    if (/\bsrc\s*=/.test(attrs) || /type\s*=\s*"application\/ld\+json"/i.test(attrs)) continue;
+    fail(`${docName}: executable inline script is not allowed by the deployed CSP`);
+  }
+  if (/<[^>]+\s+on[a-z]+\s*=/i.test(docHtml)) fail(`${docName}: inline event handler is not allowed by the deployed CSP`);
+  if (/<[^>]+\s+style\s*=/i.test(docHtml)) fail(`${docName}: inline style attribute is not allowed by the deployed CSP`);
+  if (/<style\b/i.test(docHtml)) fail(`${docName}: inline <style> block is not allowed by the deployed CSP`);
 }
 
 /* ------------------------------------------------------------------ */
@@ -208,11 +218,11 @@ if (!libraryVersion || !bundledLibrary.includes(`html2canvas ${libraryVersion}`)
 /* ------------------------------------------------------------------ */
 /* Structured data                                                      */
 /* ------------------------------------------------------------------ */
-const canonicalTag = html.match(/<link rel="canonical" href="([^"]+)"/);
+const canonicalTag = landingHtml.match(/<link rel="canonical" href="([^"]+)"/);
 const canonicalUrl = canonicalTag ? canonicalTag[1] : null;
 if (!canonicalUrl) fail('index.html: missing canonical link, so structured data has nothing to match');
 
-const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+const ldBlocks = [...landingHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
 if (ldBlocks.length === 0) fail('index.html: no application/ld+json structured data');
 for (const [, body] of ldBlocks) {
   let data;

@@ -164,10 +164,15 @@ if (!totals) {
 }
 
 const html = read('index.html');
+const plannerHtml = read('planner.html');
 const appSource = read('js/app.js');
-const versions = [...html.matchAll(/\?v=(\d+)/g), ...appSource.matchAll(/\?v=(\d+)/g)].map((m) => m[1]);
-if (versions.length === 0) fail('index.html: no ?v= cache-busting query found');
-else if (new Set(versions).size !== 1) fail(`index.html/js/app.js: mixed asset versions ${[...new Set(versions)].join(', ')}`);
+const versions = [
+  ...html.matchAll(/\?v=(\d+)/g),
+  ...plannerHtml.matchAll(/\?v=(\d+)/g),
+  ...appSource.matchAll(/\?v=(\d+)/g),
+].map((m) => m[1]);
+if (versions.length === 0) fail('index.html/planner.html: no ?v= cache-busting query found');
+else if (new Set(versions).size !== 1) fail(`index.html/planner.html/js/app.js: mixed asset versions ${[...new Set(versions)].join(', ')}`);
 
 const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
 const ogUrl = html.match(/<meta property="og:url" content="([^"]+)"/);
@@ -241,16 +246,16 @@ if (!existsSync(join(ROOT, 'robots.txt'))) {
   }
 }
 
-/* The hero stats are pre-rendered in the HTML (so the hero does not grow on
+/* The hero stats are pre-rendered in planner.html (so the hero does not grow on
    boot and shift the page), which means they can go stale — check them here. */
-const heroStats = html.match(/<div class="hero-stats"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/);
+const heroStats = plannerHtml.match(/<div class="hero-stats"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/);
 if (!heroStats) {
-  fail('index.html: hero stats block not found');
+  fail('planner.html: hero stats block not found');
 } else {
   const nums = [...heroStats[1].matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1].trim());
   const want = [String(COURSES.length), String(sections), 'Tue–Sat', String(COURSES.filter((c) => c.credits === 4).length)];
   if (nums.join('|') !== want.join('|')) {
-    fail(`index.html: hero stats say ${nums.join(' / ')}, data says ${want.join(' / ')}`);
+    fail(`planner.html: hero stats say ${nums.join(' / ')}, data says ${want.join(' / ')}`);
   }
 }
 
@@ -275,26 +280,26 @@ if (title.length > 65) fail(`index.html <title> is ${title.length} characters �
 if (!/VIT-?AP/i.test(desc)) fail('index.html meta description does not mention VIT-AP');
 if (desc.length < 90 || desc.length > 175) fail(`index.html meta description is ${desc.length} characters (aim for 90–175)`);
 
-// The catalogue is rendered by JS; the static course list is what a crawler
-// reads without running scripts, so it has to match the data exactly.
-const about = (html.match(/<ul class="course-index">([\s\S]*?)<\/ul>/) || [])[1] || '';
-if (!about) fail('index.html: the static course list (<ul class="course-index">) is missing');
+// The catalogue is rendered by JS in planner.html; the static course list is
+// what a crawler reads without running scripts, so it has to match the data.
+const about = (plannerHtml.match(/<ul class="course-index">([\s\S]*?)<\/ul>/) || [])[1] || '';
+if (!about) fail('planner.html: the static course list (<ul class="course-index">) is missing');
 else {
   const listed = [...about.matchAll(/<code>([A-Z]{3}\d{4})<\/code>\s*([^<\n]+)/g)]
     .map((m) => [m[1], m[2].trim()]);
   const want = COURSES.map((c) => [c.code, c.name]);
   if (listed.length !== want.length) {
-    fail(`index.html static course list has ${listed.length} entries, data has ${want.length}`);
+    fail(`planner.html static course list has ${listed.length} entries, data has ${want.length}`);
   } else {
     want.forEach(([code, name], i) => {
       if (listed[i][0] !== code || listed[i][1] !== name) {
-        fail(`index.html static course list #${i + 1} is "${listed[i][0]} ${listed[i][1]}", data says "${code} ${name}"`);
+        fail(`planner.html static course list #${i + 1} is "${listed[i][0]} ${listed[i][1]}", data says "${code} ${name}"`);
       }
     });
   }
 }
 
-// FAQPage has to mirror the questions actually shown on the page.
+// FAQPage on index.html has to mirror the questions actually shown on the landing page.
 const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 if (!ld) fail('index.html: no JSON-LD block');
 else {
@@ -303,7 +308,7 @@ else {
   const faqPage = graph && (graph['@graph'] || [graph]).find((n) => n['@type'] === 'FAQPage');
   if (!faqPage) fail('index.html: JSON-LD has no FAQPage node');
   else {
-    const visible = (about + (html.match(/<dl class="faq">([\s\S]*?)<\/dl>/) || [])[1] || '');
+    const visible = (html.match(/<section[^>]*id="faq"[\s\S]*?<\/section>/) || [])[0] || '';
     for (const q of faqPage.mainEntity || []) {
       if (!visible.includes(q.name)) fail(`index.html: FAQ schema question "${q.name}" is not visible on the page`);
       const answer = (q.acceptedAnswer || {}).text || '';

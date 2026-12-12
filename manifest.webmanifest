@@ -1,12 +1,12 @@
 {
-  "name": "Winter Planner — Course & Timetable Planner",
-  "short_name": "Winter Planner",
-  "description": "Pick one theory and one lab slot per course and get an instant, conflict-checked timetable for Winter 2026–27.",
+  "name": "FFCS Planner — VIT-AP Fall Semester Timetable Planner",
+  "short_name": "FFCS Planner",
+  "description": "Pick one theory and one lab slot per course and build a clash-free Tue–Sat timetable for VIT-AP Fall Semester (2nd & 3rd Year).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f5fb",
-  "theme_color": "#4f46e5",
+  "background_color": "#f7f5f0",
+  "theme_color": "#1d4ed8",
   "icons": [
     {
       "src": "favicon.svg",
