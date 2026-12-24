@@ -26,21 +26,34 @@ try {
   check(csp.includes("frame-ancestors 'none'"), 'CSP does not deny framing.');
   check(!/\b(?:unsafe-inline|unsafe-eval)\b/.test(csp), 'CSP permits unsafe inline/eval execution.');
 
+  const checkAssets = async (html, pageUrl, minCount, label) => {
+    const assetPaths = [...html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css)(?:\?[^"#]*)?)"/g)]
+      .map(([, path]) => new URL(path, pageUrl))
+      .filter(asset => asset.origin === site.origin);
+    check(assetPaths.length >= minCount, `${label}: expected at least ${minCount} local JS/CSS assets (found ${assetPaths.length}).`);
+    const assetResults = await Promise.all(assetPaths.map(async asset => {
+      const result = await fetch(asset, { signal: timeout });
+      return { asset, result };
+    }));
+    for (const { asset, result } of assetResults) {
+      check(result.ok, `${asset.pathname} returned HTTP ${result.status}.`);
+      await result.body?.cancel();
+    }
+  };
+
   const html = await response.text();
-  check(/<title>VIT-AP Time Table Planner/.test(html), 'Expected page title is missing.');
+  check(/<title>FFCS Planner\b[^<]*VIT-AP/.test(html), 'Expected landing page title is missing.');
   check(html.includes('application/ld+json'), 'Structured SEO data is missing.');
-  const assetPaths = [...html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css)(?:\?[^"#]*)?)"/g)]
-    .map(([, path]) => new URL(path, site))
-    .filter(asset => asset.origin === site.origin);
-  check(assetPaths.length >= 4, 'Expected local JS/CSS assets were not found.');
-  const assetResults = await Promise.all(assetPaths.map(async asset => {
-    const result = await fetch(asset, { signal: timeout });
-    return { asset, result };
-  }));
-  for (const { asset, result } of assetResults) {
-    check(result.ok, `${asset.pathname} returned HTTP ${result.status}.`);
-    await result.body?.cancel();
-  }
+  await checkAssets(html, site, 3, 'Landing page');
+
+  const plannerUrl = new URL('planner.html', site);
+  const plannerResponse = await fetch(plannerUrl, { redirect: 'follow', signal: timeout });
+  check(plannerResponse.ok, `/planner.html returned HTTP ${plannerResponse.status}.`);
+  const plannerCsp = plannerResponse.headers.get('content-security-policy') || '';
+  check(plannerCsp.includes("script-src 'self'"), '/planner.html CSP does not restrict scripts to same-origin.');
+  const plannerHtml = await plannerResponse.text();
+  check(/<title>FFCS Planner\b[^<]*VIT-AP/.test(plannerHtml), 'Expected planner page title is missing.');
+  await checkAssets(plannerHtml, plannerUrl, 4, 'Planner page');
 } catch (error) {
   problems.push(`Health probe failed: ${error.message}`);
 }
